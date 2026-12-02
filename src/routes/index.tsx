@@ -21,16 +21,16 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SITE } from "@/lib/site";
-import heroAvif480 from "@/assets/hero/scrimo-480.avif";
-import heroAvif720 from "@/assets/hero/scrimo-720.avif";
-import heroAvif960 from "@/assets/hero/scrimo-960.avif";
-import heroAvif1200 from "@/assets/hero/scrimo-1200.avif";
-import heroWebp480 from "@/assets/hero/scrimo-480.webp";
-import heroWebp720 from "@/assets/hero/scrimo-720.webp";
-import heroWebp960 from "@/assets/hero/scrimo-960.webp";
-import heroWebp1200 from "@/assets/hero/scrimo-1200.webp";
-import heroJpg720 from "@/assets/hero/scrimo-720.jpg";
-import heroJpg1200 from "@/assets/hero/scrimo-1200.jpg";
+import heroAvif480 from "@/assets/hero/scrimo-adjust-480.avif";
+import heroAvif720 from "@/assets/hero/scrimo-adjust-720.avif";
+import heroAvif960 from "@/assets/hero/scrimo-adjust-960.avif";
+import heroAvif1200 from "@/assets/hero/scrimo-adjust-1200.avif";
+import heroWebp480 from "@/assets/hero/scrimo-adjust-480.webp";
+import heroWebp720 from "@/assets/hero/scrimo-adjust-720.webp";
+import heroWebp960 from "@/assets/hero/scrimo-adjust-960.webp";
+import heroWebp1200 from "@/assets/hero/scrimo-adjust-1200.webp";
+import heroJpg720 from "@/assets/hero/scrimo-adjust-720.jpg";
+import heroJpg1200 from "@/assets/hero/scrimo-adjust-1200.jpg";
 import { ResponsiveImage } from "@/components/marketing/ResponsiveImage";
 import { LazyMap } from "@/components/marketing/LazyMap";
 import { AboutTimeline } from "@/components/marketing/AboutTimeline";
@@ -262,7 +262,7 @@ function Hero({ rating, reviewCount }: { rating: number | null; reviewCount: num
         <div className="md:col-span-5">
           <div className="relative">
             <div className="absolute -inset-10 -z-10 rounded-full bg-bronze/10 blur-3xl" aria-hidden />
-            <div className="frame-photo">
+            <div className="frame-photo frame-photo-soft">
             <picture>
               <source type="image/avif" srcSet={heroAvifSrcSet} sizes={heroSizes} />
               <source type="image/webp" srcSet={heroWebpSrcSet} sizes={heroSizes} />
@@ -270,11 +270,11 @@ function Hero({ rating, reviewCount }: { rating: number | null; reviewCount: num
                 src={heroJpg1200}
                 srcSet={heroJpgSrcSet}
                 sizes={heroSizes}
-                alt="Dr. Thomas Scrimo, founder of Semper Chiropractic in Roswell, GA"
+                alt="Dr. Thomas Scrimo adjusting an infant patient at Semper Chiropractic in Roswell, GA"
                 width={1200}
-                height={1500}
+                height={1800}
                 fetchPriority="high"
-                className="aspect-[4/5] w-full object-cover object-top"
+                className="aspect-[4/5] w-full object-cover object-bottom md:aspect-[2/3] md:object-cover"
               />
             </picture>
             </div>

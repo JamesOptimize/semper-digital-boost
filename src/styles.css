@@ -190,6 +190,7 @@
 }
 :root { color-scheme: dark; }
 .light .frame-photo::after { background: linear-gradient(180deg, transparent 70%, oklch(0.2 0.04 255 / 25%)); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 20%); }
+.light .frame-photo-soft::after { background: linear-gradient(180deg, transparent 82%, oklch(0.2 0.04 255 / 14%)); box-shadow: inset 0 0 0 1px oklch(1 0 0 / 20%); }
 
 @layer base {
   * { border-color: var(--color-border); }
@@ -244,6 +245,14 @@
     background: linear-gradient(180deg, transparent 60%, oklch(0.13 0.006 70 / 55%));
     /* Subtle inner vignette so the photo sits deliberately in the dark field */
     box-shadow: inset 0 0 48px oklch(0.13 0.006 70 / 35%), inset 0 0 0 1px oklch(0.95 0.018 85 / 5%);
+  }
+}
+
+/* Softer bottom fade for photos whose subject sits low in the frame */
+@utility frame-photo-soft {
+  &::after {
+    background: linear-gradient(180deg, transparent 80%, oklch(0.13 0.006 70 / 24%));
+    box-shadow: inset 0 0 40px oklch(0.13 0.006 70 / 18%), inset 0 0 0 1px oklch(0.95 0.018 85 / 5%);
   }
 }
 
