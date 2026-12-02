@@ -2,6 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
 import { DoctorInset, JourneyTimeline } from "@/components/marketing/AboutTimeline";
 import { CredentialTiles } from "@/components/marketing/CredentialTiles";
+import familyOffice640Webp from "@/assets/practice/family-office-640.webp";
+import familyOffice1080Webp from "@/assets/practice/family-office-1080.webp";
+import familyOffice640Jpg from "@/assets/practice/family-office-640.jpg";
+import familyOffice1080Jpg from "@/assets/practice/family-office-1080.jpg";
 
 const credentials = [
   { label: "Military Service", value: "USMC", detail: "Veteran, honorably served" },
@@ -114,15 +118,33 @@ function About() {
 
       {/* The practice */}
       <section className="mx-auto max-w-5xl px-4 pt-8 sm:px-6 md:pt-12 lg:px-8">
-        <div className="glass-card rounded-3xl p-8 md:p-12">
+        <div className="glass-card grid overflow-hidden rounded-3xl md:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] md:items-stretch">
+          <figure className="relative order-first aspect-[3/2] md:order-last md:aspect-auto md:min-h-[22rem]">
+            <picture>
+              <source type="image/webp" srcSet={`${familyOffice640Webp} 640w, ${familyOffice1080Webp} 1080w`} sizes="(min-width: 1024px) 540px, (min-width: 768px) 52vw, 100vw" />
+              <img
+                src={familyOffice1080Jpg}
+                srcSet={`${familyOffice640Jpg} 640w, ${familyOffice1080Jpg} 1080w`}
+                sizes="(min-width: 1024px) 540px, (min-width: 768px) 52vw, 100vw"
+                width={1080}
+                height={720}
+                loading="lazy"
+                decoding="async"
+                alt="Dr. Thomas Scrimo, his wife and their baby son standing on the walkway outside Semper Chiropractic at 859 Mimosa Blvd in Roswell"
+                className="absolute inset-0 h-full w-full object-cover object-[45%_50%]"
+              />
+            </picture>
+          </figure>
+          <div className="flex min-w-0 flex-col justify-center p-8 md:p-10 lg:p-12">
           <p className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">The practice</p>
           <h2 className="mt-3 font-display text-3xl font-bold leading-[1.1] tracking-[-0.02em] text-forest md:text-4xl">
             A family-run office in Roswell.
           </h2>
-          <p className="mt-5 max-w-2xl text-lg leading-relaxed text-foreground/75">
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground/75">
             Semper Chiropractic is owned and run by the Scrimos. You'll see the same faces at the
             front desk and in the treatment room every visit — that continuity is the point.
           </p>
+          </div>
         </div>
       </section>
 
