@@ -44,29 +44,42 @@ const timeline = [
 ];
 
 
-/** Small overlapping headshot card used beside the adjustment photo. */
-export function DoctorInset({ className = "" }: { className?: string }) {
+type InsetSize = "compact" | "feature";
+
+/** Headshot card of Dr. Scrimo: small overlapping inset (homepage) or large feature portrait (About). */
+export function DoctorInset({
+  className = "",
+  size = "compact",
+}: {
+  className?: string;
+  size?: InsetSize;
+}) {
+  const feature = size === "feature";
   return (
     <figure
-      className={`w-40 overflow-hidden rounded-2xl bg-navy text-navy-foreground shadow-[var(--shadow-elegant)] ring-1 ring-bronze/40 sm:w-48 ${className}`}
+      className={`${feature ? "w-full rounded-3xl" : "w-40 rounded-2xl sm:w-48"} overflow-hidden bg-navy text-navy-foreground shadow-[var(--shadow-elegant)] ring-1 ring-bronze/40 ${className}`}
     >
       <ResponsiveImage
         avifSrcSet={portraitAvif}
         webpSrcSet={portraitWebp}
         jpgSrcSet={portraitJpg}
-        fallbackSrc={heroJpg720}
-        sizes="192px"
+        fallbackSrc={feature ? heroJpg1200 : heroJpg720}
+        sizes={feature ? "(min-width: 768px) 42vw, 92vw" : "192px"}
         alt="Portrait of Dr. Thomas Scrimo, founder of Semper Chiropractic"
         width={480}
         height={600}
         className="block aspect-[4/5] w-full"
         imgClassName="h-full w-full object-cover object-top"
       />
-      <figcaption className="px-4 py-3">
-        <span className="block text-[10px] font-semibold uppercase tracking-[0.25em] text-bronze">
+      <figcaption className={feature ? "px-6 py-5" : "px-4 py-3"}>
+        <span
+          className={`block font-semibold uppercase tracking-[0.25em] text-bronze ${feature ? "text-xs" : "text-[10px]"}`}
+        >
           Dr. Thomas Scrimo
         </span>
-        <span className="mt-1 block font-display text-xs font-semibold leading-snug">
+        <span
+          className={`mt-1 block font-display font-semibold leading-snug ${feature ? "text-base" : "text-xs"}`}
+        >
           DC · CCSP · Webster Certified
         </span>
       </figcaption>

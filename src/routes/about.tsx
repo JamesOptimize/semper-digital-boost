@@ -1,22 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
-import { ResponsiveImage } from "@/components/marketing/ResponsiveImage";
 import { DoctorInset, JourneyTimeline } from "@/components/marketing/AboutTimeline";
 import { CredentialTiles } from "@/components/marketing/CredentialTiles";
-import teamAvif480 from "@/assets/team/team-480.avif";
-import teamAvif720 from "@/assets/team/team-720.avif";
-import teamAvif960 from "@/assets/team/team-960.avif";
-import teamAvif1200 from "@/assets/team/team-1200.avif";
-import teamWebp480 from "@/assets/team/team-480.webp";
-import teamWebp720 from "@/assets/team/team-720.webp";
-import teamWebp960 from "@/assets/team/team-960.webp";
-import teamWebp1200 from "@/assets/team/team-1200.webp";
-import teamJpg720 from "@/assets/team/team-720.jpg";
-import teamJpg1200 from "@/assets/team/team-1200.jpg";
-
-const teamAvif = `${teamAvif480} 480w, ${teamAvif720} 720w, ${teamAvif960} 960w, ${teamAvif1200} 1200w`;
-const teamWebp = `${teamWebp480} 480w, ${teamWebp720} 720w, ${teamWebp960} 960w, ${teamWebp1200} 1200w`;
-const teamJpg = `${teamJpg720} 720w, ${teamJpg1200} 1200w`;
 
 const credentials = [
   { label: "Military Service", value: "USMC", detail: "Veteran, honorably served" },
@@ -75,21 +60,9 @@ function About() {
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 md:py-20 lg:px-8">
         <div className="grid items-start gap-14 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5 md:sticky md:top-24">
-            <div className="relative pb-16 pr-8 sm:pr-12">
+            <div className="relative">
               <div className="absolute -inset-10 -z-10 rounded-full bg-bronze/10 blur-3xl" aria-hidden />
-              <ResponsiveImage
-                avifSrcSet={teamAvif}
-                webpSrcSet={teamWebp}
-                jpgSrcSet={teamJpg}
-                fallbackSrc={teamJpg1200}
-                sizes="(min-width: 768px) 40vw, 100vw"
-                alt="Dr. Thomas Scrimo and Mrs. Scrimo outside Semper Chiropractic in Roswell, GA"
-                width={1280}
-                height={1600}
-                className="frame-photo block aspect-[4/5] w-full"
-                imgClassName="h-full w-full object-cover"
-              />
-              <DoctorInset className="absolute bottom-0 right-0" />
+              <DoctorInset size="feature" />
             </div>
           </div>
           <div className="md:col-span-7 md:pl-6">
