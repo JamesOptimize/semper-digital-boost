@@ -14,6 +14,7 @@ import {
   Clock,
   ChevronRight,
 } from "lucide-react";
+import { CredentialTiles } from "@/components/marketing/CredentialTiles";
 import {
   Accordion,
   AccordionContent,
@@ -441,24 +442,7 @@ function DoctorStory() {
           </p>
 
 
-          <dl className="mt-10 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div className="glass-card rounded-2xl p-5">
-              <dt className="text-xs uppercase tracking-widest text-foreground/60">Degree</dt>
-              <dd className="mt-2 font-display text-lg font-bold leading-snug text-forest">
-                Doctor of Chiropractic
-              </dd>
-            </div>
-            <div className="glass-card rounded-2xl p-5">
-              <dt className="text-xs uppercase tracking-widest text-foreground/60">Certified</dt>
-              <dd className="mt-2 font-display text-lg font-bold leading-snug text-forest">
-                CCSP · Webster
-              </dd>
-            </div>
-            <div className="glass-card rounded-2xl p-5">
-              <dt className="text-xs uppercase tracking-widest text-foreground/60">Service</dt>
-              <dd className="mt-2 font-display text-2xl font-bold text-forest">USMC</dd>
-            </div>
-          </dl>
+          <CredentialTiles />
 
           <Link
             to="/about"

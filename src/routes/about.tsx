@@ -31,7 +31,7 @@ const teamWebp = `${teamWebp480} 480w, ${teamWebp720} 720w, ${teamWebp960} 960w,
 const teamJpg = `${teamJpg720} 720w, ${teamJpg1200} 1200w`;
 
 const credentials = [
-  { label: "Service", value: "USMC", detail: "Veteran, honorably served" },
+  { label: "Military Service", value: "USMC", detail: "Veteran, honorably served" },
   { label: "Degree", value: "DC", detail: "Doctor of Chiropractic, Life University" },
   { label: "Certification", value: "CCSP · Webster", detail: "Sports Physician · Webster Certified" },
   { label: "Clinic", value: "Roswell, GA", detail: "859 Mimosa Blvd" },
