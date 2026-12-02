@@ -14,6 +14,8 @@ const pillars = [
       "Prenatal back & pelvic pain",
       "Infant colic, latch & sleep concerns",
       "Pediatric posture & sports growth",
+      "Recurring ear infections in children",
+      "Bedwetting & childhood constipation",
       "Chronic adult back, neck & headache pain",
     ],
     benefits: [
