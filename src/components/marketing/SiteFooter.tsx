@@ -1,84 +1,107 @@
 import { Link } from "@tanstack/react-router";
+import { Mail, MapPin, Phone } from "lucide-react";
 import { SpineLogo } from "@/components/brand/SpineLogo";
 import { SocialLinks } from "@/components/marketing/SocialLinks";
 import { SITE } from "@/lib/site";
 
+const heading = "text-[11px] font-semibold uppercase tracking-[0.28em] text-bronze";
+const links: [string, string][] = [
+  ["/about", "About Dr. Scrimo"],
+  ["/services", "Services"],
+  ["/blog", "Wellness Blog"],
+  ["/contact", "Contact"],
+];
+
 export function SiteFooter() {
   return (
-    <footer className="mt-24 bg-navy text-navy-foreground">
-      <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
-        <div className="grid gap-12 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <div className="inline-flex flex-col items-center text-center">
-              <SpineLogo className="h-20 w-auto text-navy-foreground" />
-              <span className="mt-3 font-logo text-4xl font-normal uppercase leading-none tracking-[0.06em]">Semper</span>
-              <span className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.42em] text-navy-foreground/80">Chiropractic</span>
-              <span className="mt-2 text-[9px] uppercase tracking-[0.42em] text-navy-foreground/70">Health is Wealth</span>
-            </div>
-            <p className="mt-4 max-w-md text-sm text-navy-foreground/70">
+    <footer className="mt-24 bg-navy pb-24 text-navy-foreground md:pb-0">
+      <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-6 md:pt-20 lg:px-8">
+        <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_0.8fr]">
+          {/* Brand */}
+          <div className="sm:col-span-2 lg:col-span-1">
+            <Link to="/" aria-label="Semper Chiropractic home" className="inline-flex items-center gap-4">
+              <SpineLogo className="h-[4.25rem] w-auto shrink-0 text-navy-foreground" />
+              <span className="flex flex-col">
+                <span className="font-logo text-[1.9rem] uppercase leading-none tracking-[0.07em]">Semper</span>
+                <span className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.44em] text-navy-foreground/80">Chiropractic</span>
+                <span className="mt-1.5 text-[8.5px] uppercase tracking-[0.46em] text-navy-foreground/60">Health is Wealth</span>
+              </span>
+            </Link>
+            <p className="mt-6 max-w-xs text-sm leading-relaxed text-navy-foreground/70">
               Veteran-owned chiropractic care for Roswell families, athletes, and active adults.
             </p>
-            <p className="mt-6 text-xs uppercase tracking-widest text-bronze">
+            <p className="mt-6 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-bronze">
+              <span aria-hidden className="h-px w-6 bg-bronze/70" />
               Veteran owned &amp; operated
             </p>
-
             <div className="mt-6">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-widest text-navy-foreground/50">
-                Follow Semper
-              </p>
               <SocialLinks variant="footer" />
             </div>
           </div>
 
+          {/* Visit */}
           <div>
-            <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-bronze">
-              Visit
-            </h2>
-            <address className="mt-4 not-italic text-sm text-navy-foreground/80">
-              {SITE.addressParts.street}
-              <br />
-              {SITE.addressParts.cityStateZip}
-              <br />
-              <a className="mt-2 inline-block hover:text-bronze" href={`tel:${SITE.phoneRaw}`}>
-                {SITE.phone}
+            <h2 className={heading}>Visit</h2>
+            <address className="mt-5 space-y-3 text-sm not-italic text-navy-foreground/80">
+              <p className="grid grid-cols-[1rem_minmax(0,1fr)] gap-3">
+                <MapPin aria-hidden className="mt-0.5 h-4 w-4 text-bronze/80" />
+                <span>{SITE.addressParts.street}<br />{SITE.addressParts.cityStateZip}</span>
+              </p>
+              <a href={`tel:${SITE.phoneRaw}`} className="grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-3 transition-colors hover:text-bronze">
+                <Phone aria-hidden className="h-4 w-4 text-bronze/80" />
+                <span>{SITE.phone}</span>
               </a>
-              <br />
-              <a className="mt-1 inline-block hover:text-bronze" href={`mailto:${SITE.email}`}>
-                {SITE.email}
+              <a href={`mailto:${SITE.email}`} className="grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-3 transition-colors hover:text-bronze">
+                <Mail aria-hidden className="h-4 w-4 text-bronze/80" />
+                <span className="break-all">{SITE.email}</span>
               </a>
             </address>
-            <dl className="mt-4 space-y-1 text-sm text-navy-foreground/70">
+            <a
+              href={SITE.bookUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex h-10 items-center rounded-full border border-bronze/50 px-5 text-xs font-semibold uppercase tracking-[0.16em] text-bronze transition-colors hover:border-bronze hover:bg-bronze/10"
+            >
+              Book New Patient Exam
+            </a>
+          </div>
+
+          {/* Hours */}
+          <div>
+            <h2 className={heading}>Hours</h2>
+            <dl className="mt-5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-5 gap-y-2.5 text-sm">
               {SITE.hoursRows.map((row) => (
-                <div key={row.days} className="flex gap-2">
-                  <dt className="font-semibold text-navy-foreground/85">{row.days}</dt>
-                  <dd>{row.value}</dd>
+                <div key={row.days} className="contents">
+                  <dt className="whitespace-nowrap font-medium text-navy-foreground/90">{row.days}</dt>
+                  <dd className="text-navy-foreground/70">
+                    {row.value.split(", ").map((part) => (
+                      <span key={part} className="block whitespace-nowrap">{part}</span>
+                    ))}
+                  </dd>
                 </div>
               ))}
             </dl>
           </div>
 
-          <div>
-            <h2 className="font-display text-sm font-semibold uppercase tracking-widest text-bronze">
-              Explore
-            </h2>
-            <ul className="mt-4 space-y-2 text-sm">
-              {[
-                ["/about", "About Dr. Scrimo"],
-                ["/services", "Services"],
-                ["/blog", "Wellness Blog"],
-                ["/contact", "Contact"],
-              ].map(([to, label]) => (
+          {/* Explore */}
+          <nav aria-label="Footer">
+            <h2 className={heading}>Explore</h2>
+            <ul className="mt-5 space-y-3 text-sm">
+              {links.map(([to, label]) => (
                 <li key={to}>
-                  <Link to={to} className="text-navy-foreground/80 hover:text-bronze">
+                  <Link
+                    to={to}
+                    className="text-navy-foreground/80 underline-offset-[6px] decoration-bronze/70 transition-colors hover:text-bronze hover:underline"
+                  >
                     {label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
         </div>
 
-        <div className="mt-16 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-xs text-navy-foreground/50 md:flex-row md:items-center">
+        <div className="mt-16 flex flex-col items-center justify-between gap-2 border-t border-bronze/15 py-7 text-center text-[13px] text-navy-foreground/60 md:flex-row md:text-left">
           <p>© {new Date().getFullYear()} Semper Chiropractic. All rights reserved.</p>
           <p>Serving Roswell, Alpharetta, Milton &amp; greater North Atlanta.</p>
         </div>
