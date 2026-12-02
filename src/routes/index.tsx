@@ -34,7 +34,7 @@ import heroJpg720 from "@/assets/hero/scrimo-adjust-720.jpg";
 import heroJpg1200 from "@/assets/hero/scrimo-adjust-1200.jpg";
 import { ResponsiveImage } from "@/components/marketing/ResponsiveImage";
 import { LazyMap } from "@/components/marketing/LazyMap";
-import { AboutTimeline } from "@/components/marketing/AboutTimeline";
+import { DoctorInset, JourneyTimeline } from "@/components/marketing/AboutTimeline";
 import { PracticeGallery } from "@/components/marketing/PracticeGallery";
 import { GoogleReviews, GoogleRatingBadge } from "@/components/marketing/GoogleReviews";
 import { getGoogleReviews, EMPTY_REVIEWS, type ReviewsPayload } from "@/lib/reviews.functions";
@@ -198,7 +198,6 @@ function Home() {
       <Pillars />
       <Services />
       <DoctorStory />
-      <AboutTimeline />
       <GoogleReviews {...reviews} />
       <StandardOfCare />
       <PracticeGallery />
@@ -406,50 +405,71 @@ function Services() {
 /* ---------------- DOCTOR STORY ---------------- */
 function DoctorStory() {
   return (
-    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-      <div className="grid items-center gap-12 md:grid-cols-12">
-        <div className="md:col-span-5">
-          <div className="relative">
-          <div className="absolute -inset-10 -z-10 rounded-full bg-bronze/10 blur-3xl" aria-hidden />
-          <ResponsiveImage
-            {...storySet}
-            sizes={storySizes}
-            alt="Dr. Scrimo performing a spinal adjustment on a patient at Semper Chiropractic in Roswell, GA"
-            width={960}
-            height={1200}
-            className="frame-photo block aspect-[4/5] w-full"
-            imgClassName="h-full w-full object-cover"
-          />
-          </div>
-        </div>
-        <div className="md:col-span-7 md:pl-6">
-          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
-            Meet Dr. Scrimo
-          </p>
-          <h2 className="mt-3 font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-forest md:text-5xl">
-            Real accountability.{" "}
-            <span className="italic">Clinical mastery.</span>
-          </h2>
-          <p className="mt-6 text-lg leading-relaxed text-foreground/80">
-            Before opening Semper Chiropractic, Dr. Thomas Scrimo served as a United States Marine.
-            That discipline now shapes every patient interaction — from the precision of the first
-            exam to the personal accountability behind every care plan.
-          </p>
-          <p className="mt-4 text-base leading-relaxed text-foreground/70">
-            Trained at Life University with advanced certification in sports chiropractic (CCSP),
-            he treats families, athletes, and active adults with the same standard he has always
-            held: excellence.
-          </p>
-
-
-          <CredentialTiles />
-
-          <Link
-            to="/about"
-            className="mt-10 inline-flex items-center gap-1 text-sm font-semibold text-forest hover:text-bronze"
+    <section
+      id="about"
+      aria-labelledby="doctor-heading"
+      className="relative overflow-hidden"
+    >
+      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">Meet Dr. Scrimo</p>
+          <h2
+            id="doctor-heading"
+            className="mt-3 font-display text-4xl font-bold leading-[1.04] tracking-[-0.03em] text-forest md:text-6xl"
           >
-            Read his full story <ChevronRight className="h-4 w-4" />
-          </Link>
+            Real accountability. <span className="italic">Clinical mastery.</span>
+          </h2>
+        </div>
+
+        <div className="mt-12 grid items-start gap-14 md:mt-16 md:grid-cols-12 md:gap-12">
+          <div className="md:col-span-5 md:sticky md:top-24">
+            <div className="relative pb-16 pr-8 sm:pr-12">
+              <div className="absolute -inset-10 -z-10 rounded-full bg-bronze/10 blur-3xl" aria-hidden />
+              <ResponsiveImage
+                {...storySet}
+                sizes={storySizes}
+                alt="Dr. Scrimo performing a spinal adjustment on a patient at Semper Chiropractic in Roswell, GA"
+                width={960}
+                height={1200}
+                className="frame-photo block aspect-[4/5] w-full"
+                imgClassName="h-full w-full object-cover"
+              />
+              <DoctorInset className="absolute bottom-0 right-0" />
+            </div>
+          </div>
+
+          <div className="md:col-span-7 md:pl-6">
+            <p className="text-lg leading-relaxed text-foreground/80">
+              Before opening Semper Chiropractic, Dr. Thomas Scrimo served as a United States Marine.
+              That discipline now shapes every patient interaction — from the precision of the first
+              exam to the personal accountability behind every care plan.
+            </p>
+            <p className="mt-4 text-base leading-relaxed text-foreground/70">
+              Trained at Life University with advanced certification in sports chiropractic (CCSP),
+              he treats families, athletes, and active adults with the same standard he has always
+              held: excellence.
+            </p>
+
+            <CredentialTiles />
+
+            <div className="mt-14 border-t border-bronze/20 pt-10">
+              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">The Scrimo Journey</p>
+              <p className="mt-2 font-display text-2xl font-bold tracking-[-0.02em] text-forest md:text-3xl">
+                The path to the practice.
+              </p>
+              <p className="mt-2 text-base text-foreground/70">
+                Every chapter shaped the standard of care Roswell families receive today.
+              </p>
+              <JourneyTimeline compact />
+            </div>
+
+            <Link
+              to="/about"
+              className="mt-10 inline-flex items-center gap-1 text-sm font-semibold text-forest hover:text-bronze"
+            >
+              Read his full story <ChevronRight className="h-4 w-4" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

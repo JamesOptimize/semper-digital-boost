@@ -44,88 +44,64 @@ const timeline = [
 ];
 
 
-export function AboutTimeline() {
+/** Small overlapping headshot card used beside the adjustment photo. */
+export function DoctorInset({ className = "" }: { className?: string }) {
   return (
-    <section
-      id="about"
-      aria-labelledby="about-timeline-heading"
-      className="relative overflow-hidden bg-gradient-to-b from-cream via-cream to-background"
+    <figure
+      className={`w-40 overflow-hidden rounded-2xl bg-navy text-navy-foreground shadow-[var(--shadow-elegant)] ring-1 ring-bronze/40 sm:w-48 ${className}`}
     >
-      <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 md:py-28 lg:px-8">
-        <div className="grid items-start gap-14 md:grid-cols-12 md:gap-12">
-          {/* Portrait column */}
-          <ScrollReveal className="md:col-span-5 md:sticky md:top-24">
-            <div className="relative">
-              <div className="absolute -inset-2 -z-10 rotate-[-2deg] rounded-[2rem] bg-bronze/20" />
-              <div className="absolute -inset-1 -z-10 rotate-[1deg] rounded-[2rem] bg-forest/15" />
-              <ResponsiveImage
-                avifSrcSet={portraitAvif}
-                webpSrcSet={portraitWebp}
-                jpgSrcSet={portraitJpg}
-                fallbackSrc={heroJpg1200}
-                sizes="(min-width: 768px) 40vw, 100vw"
-                alt="Dr. Thomas Scrimo, founder of Semper Chiropractic in Roswell, GA"
-                width={1200}
-                height={1500}
-                imgClassName="aspect-[4/5] w-full rounded-[2rem] object-cover object-top shadow-[var(--shadow-elegant)] ring-1 ring-bronze/30"
-              />
-              <div className="absolute -bottom-5 left-5 rounded-2xl bg-navy px-5 py-4 text-navy-foreground shadow-xl">
-                <div className="text-[10px] uppercase tracking-[0.25em] text-bronze">
-                  Dr. Thomas Scrimo
-                </div>
-                <div className="mt-1 font-display text-sm font-semibold">
-                  DC · CCSP · Webster Certified
-                </div>
-              </div>
+      <ResponsiveImage
+        avifSrcSet={portraitAvif}
+        webpSrcSet={portraitWebp}
+        jpgSrcSet={portraitJpg}
+        fallbackSrc={heroJpg720}
+        sizes="192px"
+        alt="Portrait of Dr. Thomas Scrimo, founder of Semper Chiropractic"
+        width={480}
+        height={600}
+        className="block aspect-[4/5] w-full"
+        imgClassName="h-full w-full object-cover object-top"
+      />
+      <figcaption className="px-4 py-3">
+        <span className="block text-[10px] font-semibold uppercase tracking-[0.25em] text-bronze">
+          Dr. Thomas Scrimo
+        </span>
+        <span className="mt-1 block font-display text-xs font-semibold leading-snug">
+          DC · CCSP · Webster Certified
+        </span>
+      </figcaption>
+    </figure>
+  );
+}
 
-            </div>
-          </ScrollReveal>
-
-          {/* Timeline column */}
-          <div className="md:col-span-7">
-            <ScrollReveal>
-              <p className="text-xs font-semibold uppercase tracking-[0.25em] text-bronze">
-                The Scrimo Journey
-              </p>
-              <h2
-                id="about-timeline-heading"
-                className="mt-3 font-display text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-forest md:text-5xl"
-              >
-                The path to the practice.
-              </h2>
-              <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground/75">
-                Every chapter shaped the standard of care Roswell families receive today.
-              </p>
-            </ScrollReveal>
-
-            <ol
-              aria-label="Dr. Scrimo's professional timeline"
-              className="relative mt-12 space-y-10 border-l-2 border-bronze/30 pl-8 md:pl-10"
-            >
-              {timeline.map((item, i) => (
-                <ScrollReveal as="li" key={item.year} delay={i * 0.08} y={28}>
-                  <span
-                    aria-hidden="true"
-                    className="absolute -left-[13px] flex h-6 w-6 items-center justify-center rounded-full border-2 border-bronze bg-cream text-bronze shadow-[0_0_0_4px_color-mix(in_oklab,var(--brand-bronze)_18%,transparent)]"
-                  >
-                    <item.Icon className="h-3 w-3" aria-hidden />
-                  </span>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.25em] text-bronze">
-                    <span className="sr-only">Phase: </span>
-                    {item.year}
-                  </p>
-                  <h3 className="mt-2 font-display text-2xl font-bold text-forest">
-                    {item.title}
-                  </h3>
-                  <p className="mt-2 text-base leading-relaxed text-foreground/75">
-                    {item.copy}
-                  </p>
-                </ScrollReveal>
-              ))}
-            </ol>
-          </div>
-        </div>
-      </div>
-    </section>
+/** Shared numbered journey timeline (homepage + About). */
+export function JourneyTimeline({ compact = false }: { compact?: boolean }) {
+  return (
+    <ol
+      aria-label="Dr. Scrimo's professional timeline"
+      className={`relative ${compact ? "mt-6 space-y-6" : "mt-10 space-y-9"} border-l border-bronze/35 pl-8`}
+    >
+      {timeline.map((item, i) => (
+        <ScrollReveal as="li" key={item.year} delay={i * 0.06} y={20} className="relative">
+          <span
+            aria-hidden="true"
+            className="absolute -left-[45px] top-0 flex h-7 w-7 items-center justify-center rounded-full border border-bronze/60 bg-background font-display text-[11px] font-bold text-bronze shadow-[0_0_0_4px_color-mix(in_oklab,var(--brand-bronze)_14%,transparent)]"
+          >
+            {String(i + 1).padStart(2, "0")}
+          </span>
+          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-bronze">
+            <item.Icon className="h-3.5 w-3.5" aria-hidden />
+            <span className="sr-only">Phase: </span>
+            {item.year}
+          </p>
+          <h3 className={`mt-1.5 font-display font-bold tracking-[-0.01em] text-forest ${compact ? "text-lg" : "text-2xl"}`}>
+            {item.title}
+          </h3>
+          <p className={`mt-1.5 leading-relaxed text-foreground/75 ${compact ? "text-sm" : "text-base"}`}>
+            {item.copy}
+          </p>
+        </ScrollReveal>
+      ))}
+    </ol>
   );
 }
