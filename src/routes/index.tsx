@@ -497,7 +497,7 @@ function StandardOfCare() {
     {
       icon: HeartPulse,
       title: "A plan with an endpoint",
-      copy: "You'll know the goal, the visit count, and how progress is measured before you commit to anything.",
+      copy: "You'll know the goal and how progress is measured before you commit to anything.",
     },
   ];
 
