@@ -9,13 +9,11 @@ export function SiteFooter() {
       <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
         <div className="grid gap-12 md:grid-cols-4">
           <div className="md:col-span-2">
-            <div className="flex items-center gap-2.5">
-              <SpineLogo className="h-14 w-auto shrink-0 text-bronze" />
-              <span className="flex flex-col leading-none">
-                <span className="font-logo text-3xl font-semibold uppercase tracking-[0.14em]">Semper</span>
-                <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.32em] text-navy-foreground/75">Chiropractic</span>
-                <span className="mt-1.5 text-[9px] uppercase tracking-[0.3em] text-bronze">Health is Wealth</span>
-              </span>
+            <div className="inline-flex flex-col items-center text-center">
+              <SpineLogo className="h-20 w-auto text-navy-foreground" />
+              <span className="mt-3 font-logo text-4xl font-normal uppercase leading-none tracking-[0.06em]">Semper</span>
+              <span className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.42em] text-navy-foreground/80">Chiropractic</span>
+              <span className="mt-2 text-[9px] uppercase tracking-[0.42em] text-navy-foreground/70">Health is Wealth</span>
             </div>
             <p className="mt-4 max-w-md text-sm text-navy-foreground/70">
               Veteran-owned chiropractic care for Roswell families, athletes, and active adults.
