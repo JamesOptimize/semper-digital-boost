@@ -39,35 +39,27 @@ import { GoogleReviews, GoogleRatingBadge } from "@/components/marketing/GoogleR
 import { getGoogleReviews, EMPTY_REVIEWS, type ReviewsPayload } from "@/lib/reviews.functions";
 import { PillarCard, FamilyIcon, SportsIcon, VeteranIcon } from "@/components/marketing/PillarCard";
 
-import clinicAvif480 from "@/assets/clinic/clinic-480.avif";
-import clinicAvif720 from "@/assets/clinic/clinic-720.avif";
-import clinicAvif960 from "@/assets/clinic/clinic-960.avif";
-import clinicAvif1200 from "@/assets/clinic/clinic-1200.avif";
-import clinicWebp480 from "@/assets/clinic/clinic-480.webp";
-import clinicWebp720 from "@/assets/clinic/clinic-720.webp";
-import clinicWebp960 from "@/assets/clinic/clinic-960.webp";
-import clinicWebp1200 from "@/assets/clinic/clinic-1200.webp";
-import clinicJpg720 from "@/assets/clinic/clinic-720.jpg";
-import clinicJpg1200 from "@/assets/clinic/clinic-1200.jpg";
+import storyAvif480 from "@/assets/adjust/adjust-back-480.avif";
+import storyAvif720 from "@/assets/adjust/adjust-back-720.avif";
+import storyAvif960 from "@/assets/adjust/adjust-back-960.avif";
+import storyWebp480 from "@/assets/adjust/adjust-back-480.webp";
+import storyWebp720 from "@/assets/adjust/adjust-back-720.webp";
+import storyWebp960 from "@/assets/adjust/adjust-back-960.webp";
+import storyJpg720 from "@/assets/adjust/adjust-back-720.jpg";
+import storyJpg960 from "@/assets/adjust/adjust-back-960.jpg";
 
 const heroAvifSrcSet = `${heroAvif480} 480w, ${heroAvif720} 720w, ${heroAvif960} 960w, ${heroAvif1200} 1200w`;
 const heroWebpSrcSet = `${heroWebp480} 480w, ${heroWebp720} 720w, ${heroWebp960} 960w, ${heroWebp1200} 1200w`;
 const heroJpgSrcSet = `${heroJpg720} 720w, ${heroJpg1200} 1200w`;
 const heroSizes = "(min-width: 768px) 42vw, 100vw";
 
-const clinicSizes = "(min-width: 768px) 40vw, 100vw";
+const storySizes = "(min-width: 768px) 40vw, 100vw";
 
-const buildSet = (a: string, b: string, c: string, d: string) =>
-  `${a} 480w, ${b} 720w, ${c} 960w, ${d} 1200w`;
-const buildJpgSet = (a: string, b: string) => `${a} 720w, ${b} 1200w`;
-
-
-
-const clinicSet = {
-  avifSrcSet: buildSet(clinicAvif480, clinicAvif720, clinicAvif960, clinicAvif1200),
-  webpSrcSet: buildSet(clinicWebp480, clinicWebp720, clinicWebp960, clinicWebp1200),
-  jpgSrcSet: buildJpgSet(clinicJpg720, clinicJpg1200),
-  fallbackSrc: clinicJpg1200,
+const storySet = {
+  avifSrcSet: `${storyAvif480} 480w, ${storyAvif720} 720w, ${storyAvif960} 960w`,
+  webpSrcSet: `${storyWebp480} 480w, ${storyWebp720} 720w, ${storyWebp960} 960w`,
+  jpgSrcSet: `${storyJpg720} 720w, ${storyJpg960} 960w`,
+  fallbackSrc: storyJpg960,
 };
 
 const faqs = [
@@ -419,11 +411,11 @@ function DoctorStory() {
           <div className="relative">
           <div className="absolute -inset-10 -z-10 rounded-full bg-bronze/10 blur-3xl" aria-hidden />
           <ResponsiveImage
-            {...clinicSet}
-            sizes={clinicSizes}
-            alt="Dr. Scrimo delivering chiropractic adjustment in the Roswell clinic"
-            width={1200}
-            height={1500}
+            {...storySet}
+            sizes={storySizes}
+            alt="Dr. Scrimo performing a spinal adjustment on a patient at Semper Chiropractic in Roswell, GA"
+            width={960}
+            height={1200}
             className="frame-photo block aspect-[4/5] w-full"
             imgClassName="h-full w-full object-cover"
           />
