@@ -69,6 +69,7 @@
   --color-cream: var(--brand-cream);
   --color-navy: var(--brand-navy);
   --color-navy-foreground: var(--brand-navy-foreground);
+  --color-slate-logo: var(--brand-slate);
 
   --color-chart-1: var(--chart-1);
   --color-chart-2: var(--chart-2);
@@ -97,6 +98,7 @@
   --brand-bronze-foreground: oklch(0.17 0.008 70);
   --brand-cream: oklch(0.165 0.006 70);
   --brand-navy: oklch(0.13 0.006 70);
+  --brand-slate: oklch(0.82 0.015 85); /* logo "CHIROPRACTIC" line */
   --brand-navy-foreground: oklch(0.95 0.018 85);
   --brand-bronze-deep: oklch(0.48 0.09 70); /* gold for ivory bands, AA on --brand-forest */
   --brand-green: oklch(0.42 0.07 155);
@@ -166,6 +168,7 @@
   --brand-bronze-deep: #D4A017; /* bright bronze on the forest band */
   --brand-cream: #F8F5F0;
   --brand-navy: #0C2340;
+  --brand-slate: #4F5F73;
   --brand-navy-foreground: #F8F5F0;
   --background: #F8F5F0;
   --foreground: #0C2340;

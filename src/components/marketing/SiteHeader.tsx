@@ -34,11 +34,11 @@ export function SiteHeader() {
       }`}
     >
       <div className="mx-auto grid h-16 max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-4 px-4 sm:px-6 md:grid-cols-[1fr_auto_1fr] lg:px-8">
-        <Link to="/" className="flex min-w-0 items-center gap-2.5 justify-self-start" aria-label="Semper Chiropractic home">
-          <SpineLogo className="h-11 w-auto shrink-0 text-forest" />
+        <Link to="/" className="flex min-w-0 items-center gap-3 justify-self-start pl-0.5" aria-label="Semper Chiropractic home">
+          <SpineLogo className="h-12 w-auto shrink-0 text-forest" />
           <span className="flex min-w-0 flex-col leading-none">
             <span className="font-logo text-[1.6rem] font-medium uppercase tracking-[0.16em] text-forest">Semper</span>
-            <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.34em] text-foreground/70">Chiropractic</span>
+            <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.34em] text-slate-logo">Chiropractic</span>
           </span>
         </Link>
 
