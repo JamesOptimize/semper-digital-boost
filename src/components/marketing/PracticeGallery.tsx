@@ -3,16 +3,11 @@ import { SITE } from "@/lib/site";
 import { ScrollReveal } from "./ScrollReveal";
 import { ResponsiveImage } from "./ResponsiveImage";
 
-import teamAvif480 from "@/assets/team/team-480.avif";
-import teamAvif720 from "@/assets/team/team-720.avif";
-import teamAvif960 from "@/assets/team/team-960.avif";
-import teamAvif1200 from "@/assets/team/team-1200.avif";
-import teamWebp480 from "@/assets/team/team-480.webp";
-import teamWebp720 from "@/assets/team/team-720.webp";
-import teamWebp960 from "@/assets/team/team-960.webp";
-import teamWebp1200 from "@/assets/team/team-1200.webp";
-import teamJpg720 from "@/assets/team/team-720.jpg";
-import teamJpg1200 from "@/assets/team/team-1200.jpg";
+import familyAvif480 from "@/assets/family/family-480.avif";
+import familyAvif720 from "@/assets/family/family-720.avif";
+import familyWebp480 from "@/assets/family/family-480.webp";
+import familyWebp720 from "@/assets/family/family-720.webp";
+import familyJpg720 from "@/assets/family/family-720.jpg";
 
 import pediatricAvif480 from "@/assets/pediatric/pediatric-480.avif";
 import pediatricAvif720 from "@/assets/pediatric/pediatric-720.avif";
@@ -67,15 +62,15 @@ const set = (
 
 const frames = [
   {
-    ...set(
-      teamAvif480, teamAvif720, teamAvif960, teamAvif1200,
-      teamWebp480, teamWebp720, teamWebp960, teamWebp1200,
-      teamJpg720, teamJpg1200,
-    ),
-    caption: "Dr. Thomas Scrimo and Mrs. Scrimo outside the practice in Roswell, GA",
+    // Native crop is 720x900 — no upscaled rungs.
+    avifSrcSet: `${familyAvif480} 480w, ${familyAvif720} 720w`,
+    webpSrcSet: `${familyWebp480} 480w, ${familyWebp720} 720w`,
+    jpgSrcSet: `${familyJpg720} 720w`,
+    fallbackSrc: familyJpg720,
+    caption: "Dr. Thomas Scrimo and Mrs. Scrimo with their baby outside Semper Chiropractic in Roswell, GA",
     label: "The practice",
-    width: 1280,
-    height: 1600,
+    width: 720,
+    height: 900,
   },
   {
     ...set(
