@@ -84,7 +84,7 @@ const localBusinessLd = {
   name: "Semper Chiropractic",
   url: "https://www.semper-chiropractic.com/",
   description:
-    "Veteran-owned chiropractic care in Roswell, GA. Mon–Thurs 8:00am–1:00pm & 3:00pm–6:00pm, Fri 8:00am–1:00pm, Saturday by appointment only, Sunday closed.",
+    `Veteran-owned chiropractic care in Roswell, GA. Hours: ${SITE.hoursRows.map((r) => `${r.days} ${r.value}`).join("; ")}.`,
   sameAs: [SITE.social.instagram, SITE.social.facebook, SITE.social.linkedin],
   hasMap: SITE.mapsLink,
   image: "https://www.semper-chiropractic.com/og-cover.jpg",
