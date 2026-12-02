@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { SITE } from "@/lib/site";
 
 const posts = [
   {
@@ -85,8 +86,8 @@ function Blog() {
 
       <p className="mt-12 text-sm text-foreground/55">
         Have a question you'd like answered? Email{" "}
-        <a className="text-forest underline underline-offset-4" href="mailto:care@semperchiro.com">
-          care@semperchiro.com
+        <a className="text-forest underline underline-offset-4" href={`mailto:${SITE.email}`}>
+          {SITE.email}
         </a>
         .
       </p>

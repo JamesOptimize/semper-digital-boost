@@ -14,7 +14,7 @@ export const SITE = {
     cityStateZip: "Roswell, GA 30075",
   },
   bookUrl: "https://semperchiropractic.janeapp.com/",
-  email: "care@semperchiro.com",
+  email: "Semperchiropractic@gmail.com",
   hours: {
     monThu: "8:00am – 1:00pm, 3:00pm – 6:00pm",
     fri: "8:00am – 1:00pm",
