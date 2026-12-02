@@ -21,7 +21,7 @@ const pillars = [
     benefits: [
       "60-minute new patient exam",
       "Webster Certified prenatal care",
-      "Family scheduling block hours",
+      "Family block scheduling available",
     ],
     icon: FamilyIcon,
   },
