@@ -23,13 +23,11 @@ import pediatricJpg1200 from "@/assets/pediatric/pediatric-1200.jpg";
 import lumbarAvif480 from "@/assets/lumbar/lumbar-480.avif";
 import lumbarAvif720 from "@/assets/lumbar/lumbar-720.avif";
 import lumbarAvif960 from "@/assets/lumbar/lumbar-960.avif";
-import lumbarAvif1200 from "@/assets/lumbar/lumbar-1200.avif";
 import lumbarWebp480 from "@/assets/lumbar/lumbar-480.webp";
 import lumbarWebp720 from "@/assets/lumbar/lumbar-720.webp";
 import lumbarWebp960 from "@/assets/lumbar/lumbar-960.webp";
-import lumbarWebp1200 from "@/assets/lumbar/lumbar-1200.webp";
 import lumbarJpg720 from "@/assets/lumbar/lumbar-720.jpg";
-import lumbarJpg1200 from "@/assets/lumbar/lumbar-1200.jpg";
+import lumbarJpg960 from "@/assets/lumbar/lumbar-960.jpg";
 
 import infantAvif480 from "@/assets/infant/infant-480.avif";
 import infantAvif720 from "@/assets/infant/infant-720.avif";
@@ -84,15 +82,15 @@ const frames = [
     height: 1350,
   },
   {
-    ...set(
-      lumbarAvif480, lumbarAvif720, lumbarAvif960, lumbarAvif1200,
-      lumbarWebp480, lumbarWebp720, lumbarWebp960, lumbarWebp1200,
-      lumbarJpg720, lumbarJpg1200,
-    ),
-    caption: "Dr. Scrimo delivering a lumbar adjustment in the Roswell treatment room",
+    // Native crop is 1024x1280 — no upscaled rungs.
+    avifSrcSet: `${lumbarAvif480} 480w, ${lumbarAvif720} 720w, ${lumbarAvif960} 960w`,
+    webpSrcSet: `${lumbarWebp480} 480w, ${lumbarWebp720} 720w, ${lumbarWebp960} 960w`,
+    jpgSrcSet: `${lumbarJpg720} 720w, ${lumbarJpg960} 960w`,
+    fallbackSrc: lumbarJpg960,
+    caption: "Dr. Scrimo delivering a thoracic adjustment in the Roswell treatment room",
     label: "Adult adjustments",
-    width: 1120,
-    height: 1400,
+    width: 1024,
+    height: 1280,
   },
   {
     ...set(
@@ -102,8 +100,8 @@ const frames = [
     ),
     caption: "Low-force infant chiropractic care with a smiling baby on the adjusting table",
     label: "Infant care",
-    width: 1080,
-    height: 1350,
+    width: 1280,
+    height: 1600,
   },
 ];
 
