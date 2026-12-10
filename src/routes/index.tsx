@@ -202,7 +202,7 @@ function Hero({ rating, reviewCount }: { rating: number | null; reviewCount: num
           <h1 className="mt-6 font-display text-[clamp(2.9rem,7vw,5.75rem)] font-black leading-[0.94] tracking-[-0.045em] text-forest">
             Your Health is Your <span className="text-bronze">Wealth.</span>
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/75">
+          <p className="mt-6 max-w-lg text-pretty text-base leading-7 tracking-normal text-foreground/80 sm:text-lg sm:leading-8">
             Treating families, athletes and active adults in Roswell and surrounding areas
             with thoughtful precision and personalized care
           </p>
