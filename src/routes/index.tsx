@@ -203,8 +203,8 @@ function Hero({ rating, reviewCount }: { rating: number | null; reviewCount: num
             Your Health is Your <span className="text-bronze">Wealth.</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-foreground/75">
-            Precision chiropractic care for Roswell families, athletes, and active adults —
-            built to get you moving well again, and keep you there.
+            Treating families, athletes and active adults in Roswell and surrounding areas
+            with thoughtful precision and personalized care
           </p>
 
 
