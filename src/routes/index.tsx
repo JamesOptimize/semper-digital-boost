@@ -40,28 +40,11 @@ import { GoogleReviews, GoogleRatingBadge } from "@/components/marketing/GoogleR
 import { getGoogleReviews, EMPTY_REVIEWS, type ReviewsPayload } from "@/lib/reviews.functions";
 import { PillarCard, FamilyIcon, SportsIcon, VeteranIcon } from "@/components/marketing/PillarCard";
 
-import storyAvif480 from "@/assets/adjust/adjust-back-480.avif";
-import storyAvif720 from "@/assets/adjust/adjust-back-720.avif";
-import storyAvif960 from "@/assets/adjust/adjust-back-960.avif";
-import storyWebp480 from "@/assets/adjust/adjust-back-480.webp";
-import storyWebp720 from "@/assets/adjust/adjust-back-720.webp";
-import storyWebp960 from "@/assets/adjust/adjust-back-960.webp";
-import storyJpg720 from "@/assets/adjust/adjust-back-720.jpg";
-import storyJpg960 from "@/assets/adjust/adjust-back-960.jpg";
 
 const heroAvifSrcSet = `${heroAvif480} 480w, ${heroAvif720} 720w, ${heroAvif960} 960w, ${heroAvif1200} 1200w`;
 const heroWebpSrcSet = `${heroWebp480} 480w, ${heroWebp720} 720w, ${heroWebp960} 960w, ${heroWebp1200} 1200w`;
 const heroJpgSrcSet = `${heroJpg720} 720w, ${heroJpg1200} 1200w`;
 const heroSizes = "(min-width: 768px) 42vw, 100vw";
-
-const storySizes = "(min-width: 768px) 40vw, 100vw";
-
-const storySet = {
-  avifSrcSet: `${storyAvif480} 480w, ${storyAvif720} 720w, ${storyAvif960} 960w`,
-  webpSrcSet: `${storyWebp480} 480w, ${storyWebp720} 720w, ${storyWebp960} 960w`,
-  jpgSrcSet: `${storyJpg720} 720w, ${storyJpg960} 960w`,
-  fallbackSrc: storyJpg960,
-};
 
 const faqs = [
   {
@@ -423,18 +406,9 @@ function DoctorStory() {
 
         <div className="mt-12 grid items-start gap-14 md:mt-16 md:grid-cols-12 md:gap-12">
           <div className="md:col-span-5 md:sticky md:top-24">
-            <div className="relative pb-16 pr-8 sm:pr-12">
+            <div className="relative mx-auto max-w-md md:max-w-none">
               <div className="absolute -inset-10 -z-10 rounded-full bg-bronze/10 blur-3xl" aria-hidden />
-              <ResponsiveImage
-                {...storySet}
-                sizes={storySizes}
-                alt="Dr. Scrimo performing a spinal adjustment on a patient at Semper Chiropractic in Roswell, GA"
-                width={960}
-                height={1200}
-                className="frame-photo block aspect-[4/5] w-full"
-                imgClassName="h-full w-full object-cover"
-              />
-              <DoctorInset className="absolute bottom-0 right-0" />
+              <DoctorInset size="feature" />
             </div>
           </div>
 
