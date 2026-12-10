@@ -10,7 +10,7 @@ function apply(theme: Theme) {
 }
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+  const [theme, setTheme] = useState<Theme>("light");
 
   useEffect(() => {
     const t: Theme = document.documentElement.classList.contains("light") ? "light" : "dark";

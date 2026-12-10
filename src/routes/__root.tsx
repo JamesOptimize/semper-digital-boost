@@ -127,7 +127,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         content:
           "Precision chiropractic care for Roswell families, athletes, and active adults. Veteran-owned. Book your new patient exam today.",
       },
-      { name: "theme-color", content: "#0A3D2A" },
+      { name: "theme-color", content: "#F8F5F0" },
       { property: "og:site_name", content: "Semper Chiropractic" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -177,12 +177,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="light" suppressHydrationWarning>
       <head>
         <script
           dangerouslySetInnerHTML={{
             __html:
-              "try{if(localStorage.getItem('theme')==='light'){document.documentElement.classList.add('light');}}catch(e){}",
+              "try{if(localStorage.getItem('theme')==='dark'){document.documentElement.classList.remove('light');}}catch(e){}",
           }}
         />
         <HeadContent />
