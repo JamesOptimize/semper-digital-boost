@@ -121,7 +121,7 @@ export function PracticeGallery() {
                 id="gallery-heading"
                 className="mt-3 font-display text-4xl font-bold leading-[1.1] tracking-[-0.02em] text-forest md:text-5xl"
               >
-                Real care, real patients, one room at a time.
+                Real People. Personalized care. Better movement
               </h2>
             </div>
             <a
