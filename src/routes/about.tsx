@@ -96,7 +96,7 @@ function About() {
             <dl className="mt-6 grid gap-x-8 gap-y-4 text-sm sm:grid-cols-2">
               {credentials.map((c) => (
                 <div key={c.label} className="border-t border-bronze/20 pt-3">
-                  <dt className="text-[11px] font-semibold uppercase tracking-[0.2em] text-foreground/60">{c.label}</dt>
+                  <dt className="text-xs font-semibold uppercase tracking-[0.2em] text-foreground/60">{c.label}</dt>
                   <dd className="mt-1 text-foreground/80"><span className="font-semibold text-forest">{c.value}</span> — {c.detail}</dd>
                 </div>
               ))}

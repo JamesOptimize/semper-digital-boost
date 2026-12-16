@@ -21,7 +21,8 @@ export function PillarCard({ title, copy, href, icon }: PillarCardProps) {
       <p className="mt-3 flex-1 text-base leading-relaxed text-foreground/75">{copy}</p>
       <a
         href={href}
-        className="mt-6 inline-flex items-center gap-1.5 rounded-sm text-sm font-semibold text-forest transition-colors hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+        aria-label={`Learn more about ${title}`}
+        className="-mb-3 mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-forest transition-colors hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
       >
         Learn More
         <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />

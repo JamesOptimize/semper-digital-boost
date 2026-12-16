@@ -4,7 +4,7 @@ import { SpineLogo } from "@/components/brand/SpineLogo";
 import { SocialLinks } from "@/components/marketing/SocialLinks";
 import { SITE } from "@/lib/site";
 
-const heading = "text-[11px] font-semibold uppercase tracking-[0.28em] text-bronze";
+const heading = "text-xs font-semibold uppercase tracking-[0.28em] text-bronze";
 const links: [string, string][] = [
   ["/about", "About Dr. Scrimo"],
   ["/services", "Services"],
@@ -23,14 +23,14 @@ export function SiteFooter() {
               <SpineLogo className="h-[4.25rem] w-auto shrink-0 text-navy-foreground" />
               <span className="flex flex-col">
                 <span className="font-logo text-[1.9rem] uppercase leading-none tracking-[0.07em]">Semper</span>
-                <span className="mt-1.5 text-[10px] font-medium uppercase tracking-[0.44em] text-navy-foreground/80">Chiropractic</span>
-                <span className="mt-1.5 text-[8.5px] uppercase tracking-[0.46em] text-navy-foreground/60">Health is Wealth</span>
+                <span className="mt-1.5 text-xs font-medium uppercase tracking-[0.26em] text-navy-foreground/80">Chiropractic</span>
+                <span className="mt-1.5 text-xs uppercase tracking-[0.12em] text-navy-foreground/60">Health is Wealth</span>
               </span>
             </Link>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-navy-foreground/70">
               Veteran-owned chiropractic care for Roswell families, athletes, and active adults.
             </p>
-            <p className="mt-6 flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.24em] text-bronze">
+            <p className="mt-6 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-bronze">
               <span aria-hidden className="h-px w-6 bg-bronze/70" />
               Veteran owned &amp; operated
             </p>
@@ -42,16 +42,16 @@ export function SiteFooter() {
           {/* Visit */}
           <div>
             <h2 className={heading}>Visit</h2>
-            <address className="mt-5 space-y-3 text-sm not-italic text-navy-foreground/80">
+            <address className="mt-5 space-y-1 text-sm not-italic text-navy-foreground/80">
               <p className="grid grid-cols-[1rem_minmax(0,1fr)] gap-3">
                 <MapPin aria-hidden className="mt-0.5 h-4 w-4 text-bronze/80" />
                 <span>{SITE.addressParts.street}<br />{SITE.addressParts.cityStateZip}</span>
               </p>
-              <a href={`tel:${SITE.phoneRaw}`} className="grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-3 transition-colors hover:text-bronze">
+              <a href={`tel:${SITE.phoneRaw}`} className="grid min-h-11 grid-cols-[1rem_minmax(0,1fr)] items-center gap-3 transition-colors hover:text-bronze">
                 <Phone aria-hidden className="h-4 w-4 text-bronze/80" />
                 <span>{SITE.phone}</span>
               </a>
-              <a href={`mailto:${SITE.email}`} className="grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-3 transition-colors hover:text-bronze">
+              <a href={`mailto:${SITE.email}`} className="grid min-h-11 grid-cols-[1rem_minmax(0,1fr)] items-center gap-3 transition-colors hover:text-bronze">
                 <Mail aria-hidden className="h-4 w-4 text-bronze/80" />
                 <span className="break-all">{SITE.email}</span>
               </a>
@@ -60,7 +60,7 @@ export function SiteFooter() {
               href={SITE.bookUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-6 inline-flex h-10 items-center rounded-full border border-bronze/50 px-5 text-xs font-semibold uppercase tracking-[0.16em] text-bronze transition-colors hover:border-bronze hover:bg-bronze/10"
+              className="mt-4 inline-flex h-11 items-center rounded-full border border-bronze/50 px-5 text-xs font-semibold uppercase tracking-[0.16em] text-bronze transition-colors hover:border-bronze hover:bg-bronze/10"
             >
               Book New Patient Exam
             </a>
@@ -86,12 +86,12 @@ export function SiteFooter() {
           {/* Explore */}
           <nav aria-label="Footer">
             <h2 className={heading}>Explore</h2>
-            <ul className="mt-5 space-y-3 text-sm">
+            <ul className="mt-2.5 text-sm">
               {links.map(([to, label]) => (
                 <li key={to}>
                   <Link
                     to={to}
-                    className="text-navy-foreground/80 underline-offset-[6px] decoration-bronze/70 transition-colors hover:text-bronze hover:underline"
+                    className="inline-flex min-h-11 items-center text-navy-foreground/80 underline-offset-[6px] decoration-bronze/70 transition-colors hover:text-bronze hover:underline"
                   >
                     {label}
                   </Link>

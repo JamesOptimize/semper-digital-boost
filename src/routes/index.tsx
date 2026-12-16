@@ -75,40 +75,18 @@ const faqLd = {
   })),
 };
 
+// Extends the sitewide #dr-scrimo record in __root.tsx; shared fields live there only.
 const personLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   "@id": "https://www.semper-chiropractic.com/#dr-scrimo",
-  name: "Dr. Thomas Scrimo",
-  jobTitle: "Doctor of Chiropractic",
   honorificSuffix: "DC, CCSP",
   image: "https://www.semper-chiropractic.com/og-cover.jpg",
   worksFor: { "@id": "https://www.semper-chiropractic.com/#clinic" },
-  alumniOf: {
-    "@type": "CollegeOrUniversity",
-    name: "Life University",
-  },
   memberOf: {
     "@type": "Organization",
     name: "United States Marine Corps",
   },
-  hasCredential: [
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "Doctor of Chiropractic (DC)",
-      credentialCategory: "degree",
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "Certified Chiropractic Sports Physician (CCSP)",
-      credentialCategory: "certification",
-    },
-    {
-      "@type": "EducationalOccupationalCredential",
-      name: "Webster Technique Certified (ICPA)",
-      credentialCategory: "certification",
-    },
-  ],
   knowsAbout: [
     "Chiropractic care",
     "Sports injury rehabilitation",
@@ -122,7 +100,7 @@ const personLd = {
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Semper Chiropractic — Roswell, GA | Veteran-Owned Chiropractor" },
+      { title: "Semper Chiropractic | Veteran-Owned Chiropractor, Roswell GA" },
       {
         name: "description",
         content:
@@ -196,7 +174,7 @@ function Hero({ rating, reviewCount }: { rating: number | null; reviewCount: num
     <section className="relative overflow-hidden bg-cream glow-hero">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 pb-20 pt-14 sm:px-6 md:grid-cols-12 md:gap-10 md:pb-28 md:pt-24 lg:px-8">
         <div className="glow-warm md:col-span-7 md:pr-6">
-          <span className="glass-card inline-flex min-h-8 items-center rounded-full px-4 py-1.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-bronze">
+          <span className="glass-card inline-flex min-h-8 items-center rounded-full px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-bronze">
             Veteran Owned &amp; Operated
           </span>
           <h1 className="mt-6 font-display text-[clamp(2.9rem,7vw,5.75rem)] font-black leading-[0.94] tracking-[-0.045em] text-forest">
@@ -439,7 +417,7 @@ function DoctorStory() {
 
             <Link
               to="/about"
-              className="mt-10 inline-flex items-center gap-1 text-sm font-semibold text-forest hover:text-bronze"
+              className="-mb-3 mt-7 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-forest hover:text-bronze"
             >
               Read his full story <ChevronRight className="h-4 w-4" />
             </Link>
@@ -616,7 +594,7 @@ function Location() {
                     href={SITE.mapsLink}
                     target="_blank"
                     rel="noreferrer"
-                    className="text-sm text-foreground/60 hover:text-bronze"
+                    className="-mb-2 inline-flex min-h-11 items-center text-sm text-foreground/60 hover:text-bronze"
                   >
                     Get directions
                   </a>
@@ -624,7 +602,7 @@ function Location() {
               </div>
               <div className="flex items-start gap-3">
                 <Phone className="mt-0.5 h-5 w-5 text-bronze" />
-                <a href={`tel:${SITE.phoneRaw}`} className="font-semibold text-forest">
+                <a href={`tel:${SITE.phoneRaw}`} className="-my-2.5 inline-flex min-h-11 items-center font-semibold text-forest">
                   {SITE.phone}
                 </a>
               </div>

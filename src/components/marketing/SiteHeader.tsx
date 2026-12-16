@@ -38,7 +38,7 @@ export function SiteHeader() {
           <SpineLogo className="h-12 w-auto shrink-0 text-forest" />
           <span className="flex min-w-0 flex-col leading-none">
             <span className="font-logo text-[1.6rem] font-medium uppercase tracking-[0.16em] text-forest">Semper</span>
-            <span className="mt-0.5 text-[9px] font-semibold uppercase tracking-[0.34em] text-slate-logo">Chiropractic</span>
+            <span className="mt-0.5 text-xs font-semibold uppercase tracking-[0.1em] text-slate-logo">Chiropractic</span>
           </span>
         </Link>
 

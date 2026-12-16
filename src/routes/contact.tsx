@@ -81,18 +81,18 @@ function Contact() {
               href={SITE.mapsLink}
               target="_blank"
               rel="noreferrer"
-              className="mt-1 block text-sm text-foreground/60 hover:text-bronze"
+              className="-mb-3 flex min-h-11 items-center text-sm text-foreground/60 hover:text-bronze"
             >
               Get directions
             </a>
           </InfoRow>
           <InfoRow icon={Phone} label="Phone">
-            <a href={`tel:${SITE.phoneRaw}`} className="hover:text-bronze">
+            <a href={`tel:${SITE.phoneRaw}`} className="-my-3 inline-flex min-h-11 items-center hover:text-bronze">
               {SITE.phone}
             </a>
           </InfoRow>
           <InfoRow icon={Mail} label="Email">
-            <a href={`mailto:${SITE.email}`} className="hover:text-bronze">
+            <a href={`mailto:${SITE.email}`} className="-my-3 inline-flex min-h-11 items-center break-all hover:text-bronze">
               {SITE.email}
             </a>
           </InfoRow>

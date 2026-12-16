@@ -33,7 +33,7 @@ export function SocialLinks({ variant = "footer", className }: SocialLinksProps)
           >
             <Icon className={iconSize} aria-hidden />
             {!isHeader && (
-              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-bronze px-2 py-1 text-[10px] font-semibold uppercase tracking-widest text-bronze-foreground opacity-0 transition-opacity group-hover:opacity-100">
+              <span className="pointer-events-none absolute -top-9 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-bronze px-2 py-1 text-xs font-semibold uppercase tracking-widest text-bronze-foreground opacity-0 transition-opacity group-hover:opacity-100">
                 {label}
               </span>
             )}

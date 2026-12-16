@@ -128,7 +128,7 @@ export function PracticeGallery() {
               href={SITE.social.instagram}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-sm text-sm font-semibold text-forest transition-colors hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
+              className="inline-flex min-h-11 items-center gap-2 rounded-sm text-sm font-semibold text-forest transition-colors hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
             >
               <Instagram className="h-4 w-4" aria-hidden />
               Follow @semperchiropractic
@@ -154,7 +154,7 @@ export function PracticeGallery() {
                   imgClassName="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                 />
                 <figcaption className="px-5 py-4">
-                  <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-bronze">
+                  <span className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze">
                     {f.label}
                   </span>
                 </figcaption>

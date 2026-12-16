@@ -92,7 +92,7 @@ const serviceLd = {
 export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
-      { title: "Services — Family, Sports & Veteran Chiropractic | Semper Chiropractic" },
+      { title: "Chiropractic Services in Roswell, GA | Semper Chiropractic" },
       {
         name: "description",
         content:
@@ -137,7 +137,7 @@ function Services() {
               <a
                 key={p.id}
                 href={`#${p.id}`}
-                className="rounded-full border border-forest/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest transition-colors hover:border-bronze hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
+                className="inline-flex min-h-11 items-center rounded-full border border-forest/20 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-forest transition-colors hover:border-bronze hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze"
               >
                 {p.eyebrow}
               </a>

@@ -53,7 +53,7 @@ export function CredentialTiles() {
         >
           <EmblemMark {...emblem} />
           <div className="min-w-0 sm:mt-5 sm:w-full sm:border-t sm:border-bronze/20 sm:pt-4">
-            <dt className="text-[11px] font-semibold uppercase tracking-[0.18em] text-foreground/65">{label}</dt>
+            <dt className="text-xs font-semibold uppercase tracking-[0.18em] text-foreground/65">{label}</dt>
             <dd className="mt-1 font-display text-[1.125rem] font-bold leading-tight tracking-[-0.01em] text-forest">{value}</dd>
           </div>
         </div>

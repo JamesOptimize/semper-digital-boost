@@ -86,7 +86,7 @@ function Blog() {
 
       <p className="mt-12 text-sm text-foreground/55">
         Have a question you'd like answered? Email{" "}
-        <a className="text-forest underline underline-offset-4" href={`mailto:${SITE.email}`}>
+        <a className="inline-block py-3 text-forest underline underline-offset-4" href={`mailto:${SITE.email}`}>
           {SITE.email}
         </a>
         .

@@ -5,7 +5,14 @@
 @custom-variant dark (&:is(:root:not(.light) *));
 @custom-variant light (&:is(.light *));
 
-/* Fonts: Satoshi (headings) via Fontshare + Inter (body) via Google — loaded via <link> in __root.tsx */
+/* Fonts: self-hosted Satoshi (headings), Inter (body) and Cormorant Garamond (logo) */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("./assets/fonts/inter-latin-var.woff2") format("woff2"); }
+@font-face { font-family: "Satoshi"; font-style: normal; font-weight: 400; font-display: swap; src: url("./assets/fonts/satoshi-400.woff2") format("woff2"); }
+@font-face { font-family: "Satoshi"; font-style: normal; font-weight: 500; font-display: swap; src: url("./assets/fonts/satoshi-500.woff2") format("woff2"); }
+@font-face { font-family: "Satoshi"; font-style: normal; font-weight: 700; font-display: swap; src: url("./assets/fonts/satoshi-700.woff2") format("woff2"); }
+@font-face { font-family: "Satoshi"; font-style: normal; font-weight: 900; font-display: swap; src: url("./assets/fonts/satoshi-900.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 400; font-display: swap; src: url("./assets/fonts/cormorant-400.woff2") format("woff2"); }
+@font-face { font-family: "Cormorant Garamond"; font-style: normal; font-weight: 500; font-display: swap; src: url("./assets/fonts/cormorant-500.woff2") format("woff2"); }
 
 
 /* Metric-matched local fallbacks: minimise reflow when web fonts swap in */

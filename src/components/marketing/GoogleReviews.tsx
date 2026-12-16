@@ -95,7 +95,7 @@ export function GoogleReviews({ rating, reviewCount, reviews }: ReviewsPayload) 
         <ScrollReveal>
           <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
             <div className="max-w-2xl">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-bronze">
+              <span className="text-xs font-semibold uppercase tracking-[0.22em] text-bronze">
                 Verified Google Reviews
               </span>
               <h2 className="mt-3 font-display text-3xl font-bold tracking-[-0.01em] text-forest sm:text-4xl">
@@ -135,7 +135,7 @@ export function GoogleReviews({ rating, reviewCount, reviews }: ReviewsPayload) 
             href={SITE.googleReviewsUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-forest underline-offset-4 hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-forest underline-offset-4 hover:underline"
           >
             Read every review on Google
             <ArrowUpRight className="h-4 w-4" aria-hidden />
@@ -144,7 +144,7 @@ export function GoogleReviews({ rating, reviewCount, reviews }: ReviewsPayload) 
             href={SITE.googleWriteReviewUrl}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-foreground/70 underline-offset-4 hover:text-forest hover:underline"
+            className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-foreground/70 underline-offset-4 hover:text-forest hover:underline"
           >
             Leave a review
             <ArrowUpRight className="h-4 w-4" aria-hidden />

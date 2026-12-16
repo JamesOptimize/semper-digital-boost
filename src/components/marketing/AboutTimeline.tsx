@@ -73,7 +73,7 @@ export function DoctorInset({
       />
       <figcaption className={feature ? "px-6 py-5" : "px-4 py-3"}>
         <span
-          className={`block font-semibold uppercase tracking-[0.25em] text-bronze ${feature ? "text-xs" : "text-[10px]"}`}
+          className={`block font-semibold uppercase tracking-[0.25em] text-bronze text-xs`}
         >
           Dr. Thomas Scrimo
         </span>
@@ -98,11 +98,11 @@ export function JourneyTimeline({ compact = false }: { compact?: boolean }) {
         <ScrollReveal as="li" key={item.year} delay={i * 0.06} y={20} className="relative">
           <span
             aria-hidden="true"
-            className="absolute -left-[45px] top-0 flex h-7 w-7 items-center justify-center rounded-full border border-bronze/60 bg-background font-display text-[11px] font-bold text-bronze shadow-[0_0_0_4px_color-mix(in_oklab,var(--brand-bronze)_14%,transparent)]"
+            className="absolute -left-[45px] top-0 flex h-7 w-7 items-center justify-center rounded-full border border-bronze/60 bg-background font-display text-xs font-bold text-bronze shadow-[0_0_0_4px_color-mix(in_oklab,var(--brand-bronze)_14%,transparent)]"
           >
             {String(i + 1).padStart(2, "0")}
           </span>
-          <p className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.22em] text-bronze">
+          <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-bronze">
             <item.Icon className="h-3.5 w-3.5" aria-hidden />
             <span className="sr-only">Phase: </span>
             {item.year}
