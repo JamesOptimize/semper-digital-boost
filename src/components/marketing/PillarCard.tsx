@@ -5,10 +5,12 @@ export interface PillarCardProps {
   title: string;
   copy: string;
   href: string;
+  /** Descriptive link text, e.g. "Family care". */
+  cta: string;
   icon: ReactNode;
 }
 
-export function PillarCard({ title, copy, href, icon }: PillarCardProps) {
+export function PillarCard({ title, copy, href, cta, icon }: PillarCardProps) {
   return (
     <article className="group flex h-full flex-col glass-card card-glow rounded-3xl p-8 transition-[transform,box-shadow,border-color] duration-200 ease-out will-change-transform hover:-translate-y-2 hover:border-bronze/40 hover:shadow-[var(--shadow-elegant)]">
       <div
@@ -21,11 +23,10 @@ export function PillarCard({ title, copy, href, icon }: PillarCardProps) {
       <p className="mt-3 flex-1 text-base leading-relaxed text-foreground/75">{copy}</p>
       <a
         href={href}
-        aria-label={`Learn more about ${title}`}
         className="-mb-3 mt-3 inline-flex min-h-11 items-center gap-1.5 rounded-sm text-sm font-semibold text-forest transition-colors hover:text-bronze focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bronze focus-visible:ring-offset-2 focus-visible:ring-offset-cream"
       >
-        Learn More
-        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+        {cta}
+        <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
       </a>
     </article>
   );

@@ -37,6 +37,7 @@ async function handle(request: Request) {
 }
 
 export const Route = createFileRoute("/api/public/hooks/sync-google-reviews")({
+  staticData: { sitemap: false },
   server: {
     handlers: {
       POST: ({ request }) => handle(request),

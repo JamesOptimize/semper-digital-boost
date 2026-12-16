@@ -1,70 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
+import { claim, claimList } from "@/content/claims";
 import { FamilyIcon, SportsIcon, VeteranIcon } from "@/components/marketing/PillarCard";
 import type { ReactNode } from "react";
 
-const pillars = [
-  {
-    id: "family",
-    eyebrow: "Family Chiropractic",
-    title: "Whole-family care, from newborns to grandparents.",
-    copy:
-      "Gentle, low-force techniques designed for expecting mothers, growing children, and the adults raising them. Every adjustment is calibrated to the patient — never one-size-fits-all.",
-    treats: [
-      "Prenatal back & pelvic pain",
-      "Infant colic, latch & sleep concerns",
-      "Pediatric posture & sports growth",
-      "Recurring ear infections in children",
-      "Bedwetting & childhood constipation",
-      "Chronic adult back, neck & headache pain",
-    ],
-    benefits: [
-      "60-minute new patient exam",
-      "Webster Certified prenatal care",
-      "Family block scheduling available",
-    ],
-    icon: FamilyIcon,
-  },
-  {
-    id: "sports",
-    eyebrow: "Sports Injury & Performance",
-    title: "CCSP-certified rehab to return athletes to peak performance faster.",
-    copy:
-      "The same post-doctoral credential held by chiropractors who treat Olympic and professional athletes. Built for high-school standouts, collegiate competitors, and lifelong recreational athletes alike.",
-    treats: [
-      "Sprains, strains & soft-tissue injuries",
-      "Shoulder, hip, knee & ankle dysfunction",
-      "Post-concussion movement screening",
-      "Return-to-play assessments",
-    ],
-    benefits: [
-      "Movement-based diagnostic exam",
-      "Soft-tissue work & mobility programming",
-      "Rehab plans built around your season",
-    ],
-    icon: SportsIcon,
-  },
-  {
-    id: "veteran",
-    eyebrow: "Veteran & Active Lifestyle",
-    title: "Disciplined care for those who serve and train.",
-    copy:
-      "Care tuned for active-duty, reserve, and retired service members, first responders, and anyone who trains like they do — with accountability built into every plan.",
-    treats: [
-      "Load-bearing spinal compression",
-      "Heavy-carry, lift & impact recovery",
-      "Service-connected chronic pain support",
-      "High-demand athlete mobility & strength",
-    ],
-    benefits: [
-      "Veteran-owned, veteran-operated",
-      "Direct scheduling, no rotating staff",
-      "Plans that fit demanding training cycles",
-    ],
-    icon: VeteranIcon,
-  },
-
-] as const;
+const pillars = (
+  [
+    { id: "family", eyebrow: "Family Chiropractic", icon: FamilyIcon },
+    { id: "sports", eyebrow: "Sports Injury & Performance", icon: SportsIcon },
+    { id: "veteran", eyebrow: "Veteran & Active Lifestyle", icon: VeteranIcon },
+  ] as const
+).map((p) => ({
+  ...p,
+  title: claim(`svc-${p.id}-title`),
+  copy: claim(`svc-${p.id}-copy`),
+  treats: claimList(`svc-${p.id}-treats-`),
+  benefits: claimList(`svc-${p.id}-includes-`),
+}));
 
 const serviceLd = {
   "@context": "https://schema.org",
@@ -89,21 +41,20 @@ const serviceLd = {
   })),
 };
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Chiropractic Services in Roswell, GA | Semper Chiropractic" },
       {
         name: "description",
-        content:
-          "Family chiropractic, CCSP-certified sports rehab, and veteran-tuned care in Roswell, GA. Personal, one-doctor care from Dr. Thomas Scrimo.",
+        content: claim("meta-services"),
       },
 
       { property: "og:title", content: "Services — Semper Chiropractic" },
       {
         property: "og:description",
-        content:
-          "Family, sports, and veteran chiropractic services delivered by Dr. Scrimo personally.",
+        content: claim("meta-services-share"),
       },
       { property: "og:url", content: "https://www.semper-chiropractic.com/services" },
       { property: "og:image", content: "https://www.semper-chiropractic.com/og-cover.jpg" },
@@ -129,8 +80,7 @@ function Services() {
             Comprehensive chiropractic care for every stage of life.
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-foreground/75">
-            Every service at Semper Chiropractic is delivered by Dr. Scrimo personally — no
-            rotating practitioners, no shortcuts.
+            {claim("services-intro")}
           </p>
           <nav className="mt-8 flex flex-wrap gap-2" aria-label="Jump to service">
             {pillars.map((p) => (

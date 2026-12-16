@@ -1,5 +1,6 @@
 import { Instagram, ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/site";
+import { claim } from "@/content/claims";
 import { ScrollReveal } from "./ScrollReveal";
 import { ResponsiveImage } from "./ResponsiveImage";
 
@@ -76,7 +77,7 @@ const frames = [
       pediatricWebp480, pediatricWebp720, pediatricWebp960, pediatricWebp1200,
       pediatricJpg720, pediatricJpg1200,
     ),
-    caption: "Dr. Scrimo performing a gentle pediatric adjustment on a young patient",
+    caption: claim("gallery-pediatric-alt"),
     label: "Pediatric care",
     width: 1080,
     height: 1350,
@@ -98,7 +99,7 @@ const frames = [
       infantWebp480, infantWebp720, infantWebp960, infantWebp1200,
       infantJpg720, infantJpg1200,
     ),
-    caption: "Low-force infant chiropractic care with a smiling baby on the adjusting table",
+    caption: claim("gallery-infant-alt"),
     label: "Infant care",
     width: 1280,
     height: 1600,

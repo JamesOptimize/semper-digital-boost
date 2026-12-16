@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ErrorComponentProps } from "@tanstack/react-router";
 import { SITE, OPENING_HOURS_LD } from "@/lib/site";
+import { claim } from "@/content/claims";
 import {
   Outlet,
   Link,
@@ -18,28 +19,8 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "@/components/marketing/SiteHeader";
 import { SiteFooter } from "@/components/marketing/SiteFooter";
 import { StickyMobileBar } from "@/components/marketing/StickyMobileBar";
-
-function NotFoundComponent() {
-  return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
-      <div className="max-w-md text-center">
-        <h1 className="font-display text-7xl font-bold text-forest">404</h1>
-        <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
-        <p className="mt-2 text-sm text-muted-foreground">
-          The page you're looking for doesn't exist or has been moved.
-        </p>
-        <div className="mt-6">
-          <Link
-            to="/"
-            className="inline-flex items-center justify-center rounded-full bg-forest px-5 py-2.5 text-sm font-semibold text-forest-foreground transition-colors hover:bg-forest/90"
-          >
-            Go home
-          </Link>
-        </div>
-      </div>
-    </div>
-  );
-}
+import { NotFoundPage } from "@/components/marketing/NotFoundPage";
+import { warnPendingClaims } from "@/content/registry";
 
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
@@ -90,7 +71,7 @@ const localBusinessLd = {
   sameAs: [SITE.social.instagram, SITE.social.facebook, SITE.social.linkedin],
   hasMap: SITE.mapsLink,
   image: "https://www.semper-chiropractic.com/og-cover.jpg",
-  telephone: "+1-678-226-1333",
+  telephone: SITE.phoneE164,
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
@@ -106,19 +87,36 @@ const localBusinessLd = {
     "@type": "Person",
     "@id": "https://www.semper-chiropractic.com/#dr-scrimo",
     name: "Dr. Thomas Scrimo",
-    jobTitle: "Doctor of Chiropractic",
-    alumniOf: "Life University",
+    jobTitle: claim("cred-ld-job"),
+    alumniOf: claim("cred-ld-school"),
     hasCredential: [
-      { "@type": "EducationalOccupationalCredential", name: "Doctor of Chiropractic (DC)", credentialCategory: "degree" },
-      { "@type": "EducationalOccupationalCredential", name: "Certified Chiropractic Sports Physician (CCSP)", credentialCategory: "certification" },
-      { "@type": "EducationalOccupationalCredential", name: "Webster Technique Certified (ICPA)", credentialCategory: "certification" },
+      { "@type": "EducationalOccupationalCredential", name: claim("cred-ld-dc"), credentialCategory: "degree" },
+      { "@type": "EducationalOccupationalCredential", name: claim("cred-ld-ccsp"), credentialCategory: "certification" },
+      { "@type": "EducationalOccupationalCredential", name: claim("cred-ld-webster"), credentialCategory: "certification" },
     ],
   },
   openingHoursSpecification: OPENING_HOURS_LD,
+  medicalSpecialty: claim("ld-specialty"),
+  // Claim "ld-accepting-new-patients" in src/content/claims.ts
+  isAcceptingNewPatients: true,
+  potentialAction: {
+    "@type": "ReserveAction",
+    name: "Book New Patient Exam",
+    target: {
+      "@type": "EntryPoint",
+      urlTemplate: SITE.bookUrl,
+      actionPlatform: [
+        "https://schema.org/DesktopWebPlatform",
+        "https://schema.org/MobileWebPlatform",
+      ],
+    },
+    result: { "@type": "Reservation", name: "New patient exam" },
+  },
   email: SITE.email,
 };
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  staticData: { sitemap: false },
   head: () => ({
     meta: [
       { charSet: "utf-8" },
@@ -126,8 +124,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { title: "Semper Chiropractic | Veteran-Owned Chiropractor, Roswell GA" },
       {
         name: "description",
-        content:
-          "Precision chiropractic care for Roswell families, athletes, and active adults. Veteran-owned. Book your new patient exam today.",
+        content: claim("meta-default"),
       },
       { name: "theme-color", content: "#F8F5F0" },
       { property: "og:site_name", content: "Semper Chiropractic" },
@@ -137,13 +134,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:title", content: "Semper Chiropractic — Veteran-Owned Chiropractor in Roswell, GA" },
       {
         property: "og:description",
-        content:
-          "Precision chiropractic care for Roswell families, athletes, and active adults. Veteran-owned.",
+        content: claim("meta-default-share"),
       },
       {
         name: "twitter:description",
-        content:
-          "Precision chiropractic care for Roswell families, athletes, and active adults. Veteran-owned.",
+        content: claim("meta-default-share"),
       },
 
     ],
@@ -164,7 +159,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   }),
   shellComponent: RootShell,
   component: RootComponent,
-  notFoundComponent: NotFoundComponent,
+  notFoundComponent: NotFoundPage,
   errorComponent: ErrorComponent,
 });
 
@@ -190,10 +185,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  useEffect(() => {
+    warnPendingClaims();
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col pb-[calc(5rem+env(safe-area-inset-bottom))] md:pb-0">
+      <div className="flex min-h-screen flex-col">
         <SiteHeader />
         <main className="flex-1">
           <Outlet />

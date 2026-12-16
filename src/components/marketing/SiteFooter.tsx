@@ -3,6 +3,9 @@ import { Mail, MapPin, Phone } from "lucide-react";
 import { SpineLogo } from "@/components/brand/SpineLogo";
 import { SocialLinks } from "@/components/marketing/SocialLinks";
 import { SITE } from "@/lib/site";
+import { visibleServicePages } from "@/content/services";
+import { visibleConditionPages } from "@/content/conditions";
+import { visibleLocationPages } from "@/content/locations";
 
 const heading = "text-xs font-semibold uppercase tracking-[0.28em] text-bronze";
 const links: [string, string][] = [
@@ -12,19 +15,28 @@ const links: [string, string][] = [
   ["/contact", "Contact"],
 ];
 
+const subLink =
+  "inline-flex min-h-11 items-center text-navy-foreground/80 underline-offset-[6px] decoration-bronze/70 transition-colors hover:text-bronze hover:underline";
+
 export function SiteFooter() {
+  // These groups list only pages that are live (or, in the editor preview, awaiting approval).
+  const services = visibleServicePages();
+  const conditions = visibleConditionPages();
+  const areas = visibleLocationPages();
+  const hasMore = services.length + conditions.length + areas.length > 0;
   return (
-    <footer className="mt-24 bg-navy pb-24 text-navy-foreground md:pb-0">
+    <footer className="mt-24 bg-navy pb-(--booking-bar-space) text-navy-foreground">
       <div className="mx-auto max-w-7xl px-5 pt-16 sm:px-6 md:pt-20 lg:px-8">
         <div className="grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_0.8fr]">
           {/* Brand */}
           <div className="sm:col-span-2 lg:col-span-1">
-            <Link to="/" aria-label="Semper Chiropractic home" className="inline-flex items-center gap-4">
+            <Link to="/" className="inline-flex items-center gap-4">
               <SpineLogo className="h-[4.25rem] w-auto shrink-0 text-navy-foreground" />
               <span className="flex flex-col">
-                <span className="font-logo text-[1.9rem] uppercase leading-none tracking-[0.07em]">Semper</span>
-                <span className="mt-1.5 text-xs font-medium uppercase tracking-[0.26em] text-navy-foreground/80">Chiropractic</span>
+                <span className="font-logo text-[1.9rem] uppercase leading-none tracking-[0.07em]">Semper </span>
+                <span className="mt-1.5 text-xs font-medium uppercase tracking-[0.26em] text-navy-foreground/80">Chiropractic </span>
                 <span className="mt-1.5 text-xs uppercase tracking-[0.12em] text-navy-foreground/60">Health is Wealth</span>
+                <span className="sr-only"> home</span>
               </span>
             </Link>
             <p className="mt-6 max-w-xs text-sm leading-relaxed text-navy-foreground/70">
@@ -100,6 +112,53 @@ export function SiteFooter() {
             </ul>
           </nav>
         </div>
+
+        {hasMore && (
+          <div className="mt-14 grid gap-x-10 gap-y-10 border-t border-bronze/15 pt-12 sm:grid-cols-3">
+            {services.length > 0 && (
+              <nav aria-label="Services">
+                <h2 className={heading}>Services</h2>
+                <ul className="mt-2.5 text-sm">
+                  {services.map((p) => (
+                    <li key={p.slug}>
+                      <Link to="/services/$slug" params={{ slug: p.slug }} className={subLink}>
+                        {p.navLabel}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {conditions.length > 0 && (
+              <nav aria-label="Conditions">
+                <h2 className={heading}>Conditions</h2>
+                <ul className="mt-2.5 text-sm">
+                  {conditions.map((p) => (
+                    <li key={p.slug}>
+                      <Link to="/conditions/$slug" params={{ slug: p.slug }} className={subLink}>
+                        {p.navLabel}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+            {areas.length > 0 && (
+              <nav aria-label="Areas we serve">
+                <h2 className={heading}>Areas we serve</h2>
+                <ul className="mt-2.5 text-sm">
+                  {areas.map((p) => (
+                    <li key={p.slug}>
+                      <Link to={p.path} className={subLink}>
+                        {p.town}, GA
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
+          </div>
+        )}
 
         <div className="mt-16 flex flex-col items-center justify-between gap-2 border-t border-bronze/15 py-7 text-center text-[13px] text-navy-foreground/60 md:flex-row md:text-left">
           <p>© {new Date().getFullYear()} Semper Chiropractic. All rights reserved.</p>

@@ -164,7 +164,14 @@
   --space-4: 2rem;
   --space-5: 2.5rem;
   --space-6: 3rem;
+
+  /* Height of the fixed phone booking bar; the footer reserves it so content scrolls clear. */
+  --booking-bar-space: calc(4.5rem + env(safe-area-inset-bottom));
 }
+@media (min-width: 768px) {
+  :root { --booking-bar-space: 0px; }
+}
+:root[data-booking-bar="dismissed"] { --booking-bar-space: 0px; }
 
 /* Light theme: original company colors (Forest #0A3D2A, Bronze #D4A017, Cream #F8F5F0, Navy #0C2340) */
 .light {

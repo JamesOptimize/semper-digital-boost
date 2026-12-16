@@ -8,6 +8,7 @@ import { SITE } from "@/lib/site";
 import { LazyMap } from "@/components/marketing/LazyMap";
 
 export const Route = createFileRoute("/contact")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Contact — Semper Chiropractic, Roswell GA" },

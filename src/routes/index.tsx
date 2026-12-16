@@ -22,6 +22,8 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { SITE } from "@/lib/site";
+import { claim, claimList } from "@/content/claims";
+import { serviceHref, type HubId } from "@/content/services";
 import heroAvif480 from "@/assets/hero/scrimo-adjust-480.avif";
 import heroAvif720 from "@/assets/hero/scrimo-adjust-720.avif";
 import heroAvif960 from "@/assets/hero/scrimo-adjust-960.avif";
@@ -46,24 +48,10 @@ const heroWebpSrcSet = `${heroWebp480} 480w, ${heroWebp720} 720w, ${heroWebp960}
 const heroJpgSrcSet = `${heroJpg720} 720w, ${heroJpg1200} 1200w`;
 const heroSizes = "(min-width: 768px) 42vw, 100vw";
 
-const faqs = [
-  {
-    q: "What should I expect at my first visit?",
-    a: "A thorough consultation, posture and movement assessment, and — when appropriate — your first gentle adjustment. Plan on about 60 minutes.",
-  },
-  {
-    q: "Do you take insurance?",
-    a: "We accept most major plans including BCBS, Aetna, Cigna, United Healthcare, and Medicare. We'll verify your benefits before your visit.",
-  },
-  {
-    q: "Is chiropractic safe for kids and pregnancy?",
-    a: "Yes. Dr. Scrimo uses gentle, low-force techniques specifically suited to pediatric and prenatal patients.",
-  },
-  {
-    q: "How long until I feel results?",
-    a: "Many patients notice change within the first 1–3 visits. Lasting results come from a personalized care plan we build with you.",
-  },
-];
+const faqs = (["first-visit", "insurance", "safe", "results"] as const).map((k) => ({
+  q: claim(`faq-${k}-q`),
+  a: claim(`faq-${k}-a`),
+}));
 
 const faqLd = {
   "@context": "https://schema.org",
@@ -80,44 +68,37 @@ const personLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   "@id": "https://www.semper-chiropractic.com/#dr-scrimo",
-  honorificSuffix: "DC, CCSP",
+  honorificSuffix: claim("cred-ld-suffix"),
   image: "https://www.semper-chiropractic.com/og-cover.jpg",
   worksFor: { "@id": "https://www.semper-chiropractic.com/#clinic" },
   memberOf: {
     "@type": "Organization",
     name: "United States Marine Corps",
   },
-  knowsAbout: [
-    "Chiropractic care",
-    "Sports injury rehabilitation",
-    "Prenatal chiropractic (Webster Technique)",
-    "Pediatric chiropractic",
-    "Veteran wellness",
-  ],
+  knowsAbout: claimList("ld-knows-"),
 };
 
 
 export const Route = createFileRoute("/")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "Semper Chiropractic | Veteran-Owned Chiropractor, Roswell GA" },
       {
         name: "description",
-        content:
-          "Precision chiropractic care for Roswell families, athletes, and active adults. Personal, one-doctor care. Book your new patient exam.",
+        content: claim("meta-home"),
       },
 
       { property: "og:title", content: "Semper Chiropractic — Roswell, GA" },
       {
         property: "og:description",
-        content:
-          "Family, sports, and active-lifestyle chiropractic care in Roswell. Book your new patient exam today.",
+        content: claim("meta-home-share"),
       },
       { property: "og:url", content: "https://www.semper-chiropractic.com/" },
       { property: "og:image", content: "https://www.semper-chiropractic.com/og-cover.jpg" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
-      { property: "og:image:alt", content: "Dr. Thomas Scrimo, DC · CCSP · USMC Veteran — Semper Chiropractic, Roswell, GA" },
+      { property: "og:image:alt", content: claim("share-alt-home") },
       { name: "twitter:image", content: "https://www.semper-chiropractic.com/og-cover.jpg" },
       { name: "twitter:image:alt", content: "Dr. Thomas Scrimo of Semper Chiropractic in Roswell, GA" },
     ],
@@ -181,8 +162,7 @@ function Hero({ rating, reviewCount }: { rating: number | null; reviewCount: num
             Your Health is Your <span className="text-bronze">Wealth.</span>
           </h1>
           <p className="mt-6 max-w-[46ch] text-balance text-base leading-7 tracking-normal text-foreground/85 sm:text-lg sm:leading-8">
-            Treating families, athletes and active adults in Roswell and surrounding areas
-            with thoughtful precision and personalized care.
+            {claim("hero-intro")}
           </p>
 
 
@@ -233,7 +213,7 @@ function Hero({ rating, reviewCount }: { rating: number | null; reviewCount: num
             </div>
             <div className="glass-card absolute -bottom-5 -left-5 z-10 hidden rounded-2xl px-5 py-4 text-foreground sm:block">
               <div className="text-xs uppercase tracking-widest text-bronze">Dr. Thomas Scrimo</div>
-              <div className="mt-1 font-display text-sm font-semibold">DC · CCSP · USMC</div>
+              <div className="mt-1 font-display text-sm font-semibold">{claim("cred-line-hero")}</div>
             </div>
           </div>
         </div>
@@ -256,7 +236,7 @@ function TrustBar({
         <div className="flex items-center gap-2">
           <Award className="h-4 w-4 text-bronze" aria-hidden />
           <span className="text-sm font-medium text-foreground/80">
-            Doctor of Chiropractic · CCSP · Webster Certified
+            {SITE.credentials.join(" · ")}
           </span>
         </div>
         <GoogleRatingBadge rating={rating} reviewCount={reviewCount} />
@@ -275,24 +255,33 @@ function TrustBar({
 }
 
 /* ---------------- PILLARS ---------------- */
+/** A card points at its own service page once that page is live, else at its section on /services. */
+function pillarHref(id: HubId): string {
+  const { to, hash } = serviceHref(id);
+  return hash ? `${to}#${hash}` : to;
+}
+
 function Pillars() {
   const pillars = [
     {
       title: "Family Chiropractic",
-      copy: "Whole-family care from newborns to grandparents — gentle, pediatric, and Webster certified for prenatal care.",
-      href: "/services#family",
+      copy: claim("pillar-family"),
+      href: pillarHref("family"),
+      cta: "Family care",
       icon: FamilyIcon,
     },
     {
       title: "Sports Injury & Performance",
-      copy: "CCSP-certified rehabilitation to return athletes to peak performance faster.",
-      href: "/services#sports",
+      copy: claim("pillar-sports"),
+      href: pillarHref("sports"),
+      cta: "Sports care",
       icon: SportsIcon,
     },
     {
       title: "Veteran & Active Lifestyle",
-      copy: "Focused, disciplined care for veterans, first responders, and anyone who trains hard.",
-      href: "/services#veteran",
+      copy: claim("pillar-veteran"),
+      href: pillarHref("veteran"),
+      cta: "Veteran care",
       icon: VeteranIcon,
     },
 
@@ -392,14 +381,10 @@ function DoctorStory() {
 
           <div className="md:col-span-7 md:pl-6">
             <p className="text-lg leading-relaxed text-foreground/80">
-              Before opening Semper Chiropractic, Dr. Thomas Scrimo served as a United States Marine.
-              That discipline now shapes every patient interaction — from the precision of the first
-              exam to the personal accountability behind every care plan.
+              {claim("story-home-1")}
             </p>
             <p className="mt-4 text-base leading-relaxed text-foreground/70">
-              Trained at Life University with advanced certification in sports chiropractic (CCSP),
-              he treats families, athletes, and active adults with the same standard he has always
-              held: excellence.
+              {claim("story-home-2")}
             </p>
 
             <CredentialTiles />
@@ -434,22 +419,22 @@ function StandardOfCare() {
     {
       icon: Stethoscope,
       title: "One doctor, start to finish",
-      copy: "Dr. Scrimo performs every exam and every adjustment himself. No rotating providers, no hand-offs.",
+      copy: claim("standard-one-doctor"),
     },
     {
       icon: Activity,
       title: "Examination before adjustment",
-      copy: "Posture, movement, and neurological screening come first. Care begins only when the findings support it.",
+      copy: claim("standard-exam-first"),
     },
     {
       icon: Baby,
       title: "Technique matched to the patient",
-      copy: "Low-force instrument and gentle mobilization work for infants, children, and prenatal patients; manual work where it's appropriate.",
+      copy: claim("standard-technique"),
     },
     {
       icon: HeartPulse,
       title: "A plan with an endpoint",
-      copy: "You'll know the goal and how progress is measured before you commit to anything.",
+      copy: claim("standard-plan"),
     },
   ];
 
@@ -499,17 +484,17 @@ function Journey() {
     {
       n: "01",
       title: "Book your visit",
-      copy: "Reserve online in under 60 seconds. We'll confirm insurance and send intake forms.",
+      copy: claim("journey-book"),
     },
     {
       n: "02",
       title: "Personalized exam",
-      copy: "A 60-minute consultation, movement screen, and — if appropriate — your first adjustment.",
+      copy: claim("journey-exam"),
     },
     {
       n: "03",
       title: "Care plan that fits",
-      copy: "We build a plan around your goals, schedule, and budget. No long-term contracts.",
+      copy: claim("journey-plan"),
     },
   ];
 
@@ -634,7 +619,7 @@ function Location() {
                 <span className="italic text-bronze-deep">yourself</span> again?
               </h2>
               <p className="mt-4 max-w-md text-forest-foreground/80">
-                Book your new patient exam — same-week appointments available.
+                {claim("cta-same-week")}
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row md:justify-end">

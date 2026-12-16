@@ -1,3 +1,5 @@
+import { CREDENTIAL_LINE, INSURANCE_PLANS } from "@/content/claims";
+
 export const SITE = {
   name: "Semper Chiropractic",
   phone: "(678) 226-1333",
@@ -27,8 +29,8 @@ export const SITE = {
     { days: "Saturday", value: "Appointment Only" },
     { days: "Sunday", value: "Closed" },
   ],
-  credentials: ["Doctor of Chiropractic", "CCSP", "Webster Certified"],
-  insurance: ["BCBS", "Aetna", "Cigna", "United Healthcare", "Medicare", "Self Pay"],
+  credentials: CREDENTIAL_LINE,
+  insurance: INSURANCE_PLANS,
   mapsEmbed:
     "https://www.google.com/maps?q=859+Mimosa+Blvd,+Roswell,+GA+30075&output=embed",
   mapsLink: "https://maps.google.com/?q=859+Mimosa+Blvd,+Roswell,+GA+30075",

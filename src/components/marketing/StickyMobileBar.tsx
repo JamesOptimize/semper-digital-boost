@@ -4,7 +4,7 @@ import { SITE } from "@/lib/site";
 
 /**
  * Mobile booking bar. Fixed + transform-only animation => zero layout shift.
- * Space is reserved by the root wrapper's bottom padding.
+ * Space is reserved by the footer through --booking-bar-space (styles.css), released on dismissal.
  * Dismissal lives in component state: it persists across in-app navigation
  * and resets on the next full page load.
  */
@@ -33,6 +33,11 @@ export function StickyMobileBar() {
       document.removeEventListener("focusout", onFocusOut);
     };
   }, []);
+
+  useEffect(() => {
+    // Releases the space the footer reserves for the bar (see --booking-bar-space in styles.css).
+    if (dismissed) document.documentElement.dataset["bookingBar"] = "dismissed";
+  }, [dismissed]);
 
   if (dismissed) return null;
   const visible = revealed && !formFocus;

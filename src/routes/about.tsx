@@ -1,5 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
+import { claim } from "@/content/claims";
+import { Emphasis } from "@/components/marketing/Emphasis";
 import { DoctorInset, JourneyTimeline } from "@/components/marketing/AboutTimeline";
 import { CredentialTiles } from "@/components/marketing/CredentialTiles";
 import familyOffice640Webp from "@/assets/practice/family-office-640.webp";
@@ -8,20 +10,20 @@ import familyOffice640Jpg from "@/assets/practice/family-office-640.jpg";
 import familyOffice1080Jpg from "@/assets/practice/family-office-1080.jpg";
 
 const credentials = [
-  { label: "Military Service", value: "USMC", detail: "Veteran, honorably served" },
-  { label: "Degree", value: "DC", detail: "Doctor of Chiropractic, Life University" },
-  { label: "Certification", value: "CCSP · Webster", detail: "Sports Physician · Webster Certified" },
+  { label: "Military Service", value: claim("cred-usmc"), detail: claim("cred-about-usmc") },
+  { label: "Degree", value: claim("cred-about-dc-short"), detail: claim("cred-about-dc") },
+  { label: "Certification", value: claim("cred-about-cert-short"), detail: claim("cred-about-cert") },
   { label: "Clinic", value: "Roswell, GA", detail: "859 Mimosa Blvd" },
 ];
 
 export const Route = createFileRoute("/about")({
+  staticData: { sitemap: true },
   head: () => ({
     meta: [
       { title: "About Dr. Thomas Scrimo — Semper Chiropractic, Roswell" },
       {
         name: "description",
-        content:
-          "Veteran, Life University-trained Doctor of Chiropractic, and CCSP-certified sports injury specialist serving Roswell, GA.",
+        content: claim("meta-about"),
       },
       { property: "og:title", content: "About Dr. Thomas Scrimo" },
       {
@@ -72,18 +74,10 @@ function About() {
           <div className="md:col-span-7 md:pl-6">
             <div className="space-y-6 text-lg leading-relaxed text-foreground/80">
               <p>
-                Dr. Thomas Scrimo grew up understanding service before he understood medicine.
-                Before earning his Doctorate of Chiropractic from{" "}
-                <strong className="text-forest">Life University</strong>, he served as a United
-                States Marine — and the values forged in uniform became the operating system of
-                his practice.
+                <Emphasis text={claim("story-about-1")} phrases={[claim("cred-ld-school")]} />
               </p>
               <p>
-                With advanced certification as a{" "}
-                <strong className="text-forest">Certified Chiropractic Sports Physician (CCSP)</strong>,
-                and Webster Certified for prenatal care, Dr. Scrimo treats athletes, families, and active adults
-                with the same standard of care: excellence, accountability, and the kind
-                of personal attention that big-box clinics simply don't offer.
+                <Emphasis text={claim("story-about-2")} phrases={[claim("cred-ld-ccsp")]} />
               </p>
               <blockquote className="border-l-2 border-bronze pl-5 font-display text-2xl italic text-forest">
                 "Your health is your wealth. Everything else depends on it."
@@ -141,8 +135,7 @@ function About() {
             A family-run office in Roswell.
           </h2>
           <p className="mt-5 max-w-xl text-lg leading-relaxed text-foreground/75">
-            Semper Chiropractic is owned and run by the Scrimos. You'll see the same faces at the
-            front desk and in the treatment room every visit — that continuity is the point.
+            {claim("about-practice")}
           </p>
           </div>
         </div>

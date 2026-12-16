@@ -1,4 +1,5 @@
 import { ScrollReveal } from "./ScrollReveal";
+import { claim } from "@/content/claims";
 import { ResponsiveImage } from "./ResponsiveImage";
 import { Flag, GraduationCap, Award, Stethoscope } from "lucide-react";
 import heroAvif480 from "@/assets/hero/scrimo-480.avif";
@@ -20,25 +21,25 @@ const timeline = [
   {
     year: "Marine Corps",
     title: "Service before medicine",
-    copy: "Enlisted in the United States Marine Corps, where he built the discipline and accountability that still shape how he runs the practice.",
+    copy: claim("timeline-usmc"),
     Icon: Flag,
   },
   {
     year: "Life University",
-    title: "Doctor of Chiropractic",
-    copy: "Earned his DC from one of the most respected chiropractic programs in the country, with a focus on full-body biomechanics.",
+    title: claim("cred-dc"),
+    copy: claim("timeline-life"),
     Icon: GraduationCap,
   },
   {
-    year: "CCSP",
-    title: "Certified Chiropractic Sports Physician",
-    copy: "Advanced post-doctoral certification in sports injury rehab — the same credential held by chiropractors who treat Olympic and professional athletes.",
+    year: claim("cred-ccsp"),
+    title: claim("timeline-ccsp-title"),
+    copy: claim("timeline-ccsp"),
     Icon: Award,
   },
   {
     year: "Today",
     title: "Semper Chiropractic, Roswell",
-    copy: "Treating families, athletes, and active adults in Roswell and surrounding areas with careful precision and genuine human warmth.",
+    copy: claim("timeline-today"),
     Icon: Stethoscope,
   },
 ];
@@ -80,7 +81,7 @@ export function DoctorInset({
         <span
           className={`mt-1 block font-display font-semibold leading-snug ${feature ? "text-base" : "text-xs"}`}
         >
-          DC · CCSP · Webster Certified
+          {claim("cred-line-portrait")}
         </span>
       </figcaption>
     </figure>

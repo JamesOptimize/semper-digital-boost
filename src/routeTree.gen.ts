@@ -10,10 +10,17 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
 import { Route as AboutRouteImport } from './routes/about'
-import { Route as BlogRouteImport } from './routes/blog'
+import { Route as ChiropractorAlpharettaGaRouteImport } from './routes/chiropractor-alpharetta-ga'
+import { Route as ChiropractorMiltonGaRouteImport } from './routes/chiropractor-milton-ga'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as ServicesRouteImport } from './routes/services'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as BlogIndexRouteImport } from './routes/blog.index'
+import { Route as BlogSlugRouteImport } from './routes/blog.$slug'
+import { Route as ConditionsSlugRouteImport } from './routes/conditions.$slug'
+import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as ServicesSlugRouteImport } from './routes/services.$slug'
 import { Route as ApiPublicHooksSyncGoogleReviewsRouteImport } from './routes/api/public/hooks/sync-google-reviews'
 
 const IndexRoute = IndexRouteImport.update({
@@ -21,14 +28,25 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
   getParentRoute: () => rootRouteImport,
 } as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
+const ChiropractorAlpharettaGaRoute =
+  ChiropractorAlpharettaGaRouteImport.update({
+    id: '/chiropractor-alpharetta-ga',
+    path: '/chiropractor-alpharetta-ga',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ChiropractorMiltonGaRoute = ChiropractorMiltonGaRouteImport.update({
+  id: '/chiropractor-milton-ga',
+  path: '/chiropractor-milton-ga',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContactRoute = ContactRouteImport.update({
@@ -36,9 +54,34 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ServicesRoute = ServicesRouteImport.update({
-  id: '/services',
-  path: '/services',
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogIndexRoute = BlogIndexRouteImport.update({
+  id: '/blog/',
+  path: '/blog/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BlogSlugRoute = BlogSlugRouteImport.update({
+  id: '/blog/$slug',
+  path: '/blog/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConditionsSlugRoute = ConditionsSlugRouteImport.update({
+  id: '/conditions/$slug',
+  path: '/conditions/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesIndexRoute = ServicesIndexRouteImport.update({
+  id: '/services/',
+  path: '/services/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicesSlugRoute = ServicesSlugRouteImport.update({
+  id: '/services/$slug',
+  path: '/services/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiPublicHooksSyncGoogleReviewsRoute =
@@ -50,62 +93,111 @@ const ApiPublicHooksSyncGoogleReviewsRoute =
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
+  '/chiropractor-alpharetta-ga': typeof ChiropractorAlpharettaGaRoute
+  '/chiropractor-milton-ga': typeof ChiropractorMiltonGaRoute
   '/contact': typeof ContactRoute
-  '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/conditions/$slug': typeof ConditionsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/blog/': typeof BlogIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/api/public/hooks/sync-google-reviews': typeof ApiPublicHooksSyncGoogleReviewsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
+  '/chiropractor-alpharetta-ga': typeof ChiropractorAlpharettaGaRoute
+  '/chiropractor-milton-ga': typeof ChiropractorMiltonGaRoute
   '/contact': typeof ContactRoute
-  '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/conditions/$slug': typeof ConditionsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/blog': typeof BlogIndexRoute
+  '/services': typeof ServicesIndexRoute
   '/api/public/hooks/sync-google-reviews': typeof ApiPublicHooksSyncGoogleReviewsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
   '/about': typeof AboutRoute
-  '/blog': typeof BlogRoute
+  '/chiropractor-alpharetta-ga': typeof ChiropractorAlpharettaGaRoute
+  '/chiropractor-milton-ga': typeof ChiropractorMiltonGaRoute
   '/contact': typeof ContactRoute
-  '/services': typeof ServicesRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/blog/$slug': typeof BlogSlugRoute
+  '/conditions/$slug': typeof ConditionsSlugRoute
+  '/services/$slug': typeof ServicesSlugRoute
+  '/blog/': typeof BlogIndexRoute
+  '/services/': typeof ServicesIndexRoute
   '/api/public/hooks/sync-google-reviews': typeof ApiPublicHooksSyncGoogleReviewsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$'
     | '/about'
-    | '/blog'
+    | '/chiropractor-alpharetta-ga'
+    | '/chiropractor-milton-ga'
     | '/contact'
-    | '/services'
+    | '/sitemap.xml'
+    | '/blog/$slug'
+    | '/conditions/$slug'
+    | '/services/$slug'
+    | '/blog/'
+    | '/services/'
     | '/api/public/hooks/sync-google-reviews'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$'
     | '/about'
-    | '/blog'
+    | '/chiropractor-alpharetta-ga'
+    | '/chiropractor-milton-ga'
     | '/contact'
+    | '/sitemap.xml'
+    | '/blog/$slug'
+    | '/conditions/$slug'
+    | '/services/$slug'
+    | '/blog'
     | '/services'
     | '/api/public/hooks/sync-google-reviews'
   id:
     | '__root__'
     | '/'
+    | '/$'
     | '/about'
-    | '/blog'
+    | '/chiropractor-alpharetta-ga'
+    | '/chiropractor-milton-ga'
     | '/contact'
-    | '/services'
+    | '/sitemap.xml'
+    | '/blog/$slug'
+    | '/conditions/$slug'
+    | '/services/$slug'
+    | '/blog/'
+    | '/services/'
     | '/api/public/hooks/sync-google-reviews'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
   AboutRoute: typeof AboutRoute
-  BlogRoute: typeof BlogRoute
+  ChiropractorAlpharettaGaRoute: typeof ChiropractorAlpharettaGaRoute
+  ChiropractorMiltonGaRoute: typeof ChiropractorMiltonGaRoute
   ContactRoute: typeof ContactRoute
-  ServicesRoute: typeof ServicesRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  BlogSlugRoute: typeof BlogSlugRoute
+  ConditionsSlugRoute: typeof ConditionsSlugRoute
+  ServicesSlugRoute: typeof ServicesSlugRoute
+  BlogIndexRoute: typeof BlogIndexRoute
+  ServicesIndexRoute: typeof ServicesIndexRoute
   ApiPublicHooksSyncGoogleReviewsRoute: typeof ApiPublicHooksSyncGoogleReviewsRoute
 }
 
@@ -118,6 +210,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -125,11 +224,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AboutRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
+    '/chiropractor-alpharetta-ga': {
+      id: '/chiropractor-alpharetta-ga'
+      path: '/chiropractor-alpharetta-ga'
+      fullPath: '/chiropractor-alpharetta-ga'
+      preLoaderRoute: typeof ChiropractorAlpharettaGaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/chiropractor-milton-ga': {
+      id: '/chiropractor-milton-ga'
+      path: '/chiropractor-milton-ga'
+      fullPath: '/chiropractor-milton-ga'
+      preLoaderRoute: typeof ChiropractorMiltonGaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contact': {
@@ -139,11 +245,46 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/services': {
-      id: '/services'
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/': {
+      id: '/blog/'
+      path: '/blog'
+      fullPath: '/blog/'
+      preLoaderRoute: typeof BlogIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/blog/$slug': {
+      id: '/blog/$slug'
+      path: '/blog/$slug'
+      fullPath: '/blog/$slug'
+      preLoaderRoute: typeof BlogSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conditions/$slug': {
+      id: '/conditions/$slug'
+      path: '/conditions/$slug'
+      fullPath: '/conditions/$slug'
+      preLoaderRoute: typeof ConditionsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/': {
+      id: '/services/'
       path: '/services'
-      fullPath: '/services'
-      preLoaderRoute: typeof ServicesRouteImport
+      fullPath: '/services/'
+      preLoaderRoute: typeof ServicesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/services/$slug': {
+      id: '/services/$slug'
+      path: '/services/$slug'
+      fullPath: '/services/$slug'
+      preLoaderRoute: typeof ServicesSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/public/hooks/sync-google-reviews': {
@@ -158,10 +299,17 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
   AboutRoute: AboutRoute,
-  BlogRoute: BlogRoute,
+  ChiropractorAlpharettaGaRoute: ChiropractorAlpharettaGaRoute,
+  ChiropractorMiltonGaRoute: ChiropractorMiltonGaRoute,
   ContactRoute: ContactRoute,
-  ServicesRoute: ServicesRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  BlogSlugRoute: BlogSlugRoute,
+  ConditionsSlugRoute: ConditionsSlugRoute,
+  ServicesSlugRoute: ServicesSlugRoute,
+  BlogIndexRoute: BlogIndexRoute,
+  ServicesIndexRoute: ServicesIndexRoute,
   ApiPublicHooksSyncGoogleReviewsRoute: ApiPublicHooksSyncGoogleReviewsRoute,
 }
 export const routeTree = rootRouteImport
