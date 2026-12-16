@@ -7,7 +7,7 @@ Goal: Lighthouse mobile 100 for Accessibility, Best Practices and SEO, 95–100 
 - New pages: one page per service (Family Chiropractic, Sports Injury & Performance, Veteran & Active Lifestyle) and a New Patients / FAQ page. No condition pages and no nearby-town pages.
 - Blog: the three "Coming soon" entries that link nowhere are removed, and the blog is kept out of search results until real articles exist. No articles are invented.
 - Claims: the claims file holds only wording that is live today. New pages add no new health claims.
-- Fonts: all seven files stay; only how they load changes. Trimming weights is listed under Optional ideas.
+- Fonts: all seven files stay, as you chose; only how they load changes.
 
 ## Findings this plan acts on
 
@@ -76,7 +76,6 @@ Checked against the code and the live site:
 
 ## Optional ideas
 
-- Drop two rarely used heading font weights for a slightly faster first paint.
 - Keep one phone number and one address in the site settings and derive the header, About, Contact and hidden business data from them.
 - Keep the New Patient Exam length in one place.
 - Condition pages and nearby-town pages once approved claims and genuinely local content exist.
