@@ -1,99 +1,83 @@
 # Lighthouse 100 and local ranking pages
 
-Goal: Lighthouse mobile 100 for Accessibility, Best Practices and SEO, 95–100 for Performance on repeated runs, plus the pages the site needs to rank locally. Visible design, wording, hours, contact details and review quotes stay as they are unless a step says otherwise.
+Goal: Lighthouse mobile 100 for Accessibility, Best Practices and SEO on every page, 95–100 Performance on repeated runs, and the page structure needed to rank locally. Visible design stays as it is. This version follows your two briefs and the numbered list you sent; where they conflict with an earlier answer or with what hosting allows, the section "Conflicts and limits" says what I chose.
 
-## Choices made on skipped questions
+## Build order
 
-- New pages: one page per service (Family Chiropractic, Sports Injury & Performance, Veteran & Active Lifestyle) and a New Patients / FAQ page. No condition pages and no nearby-town pages.
-- Blog: the three "Coming soon" entries that link nowhere are removed, and the blog is kept out of search results until real articles exist. No articles are invented.
-- Claims: the claims file holds only wording that is live today. New pages add no new health claims.
-- Fonts: all seven files stay, as you chose; only how they load changes.
+Claims file first, because every new page depends on it. Then accessibility and SEO fixes, performance, new pages, verification.
 
-## Findings this plan acts on
+## 1. Claims file
 
-Checked against the code and the live site:
+1. Create `src/content/claims.ts` as the single source of every medical, insurance and outcome statement. Fields: id, text, where it is used, status, approvedBy, approvedOn. Every existing statement moves in verbatim, all marked pending.
+2. It includes at least: the insurance list (BCBS, Aetna, Cigna, United Healthcare, Medicare, Self Pay), "safe for kids and pregnancy", "notice change within the first 1–3 visits", "about 60 minutes", technique names (Webster), every credential, the condition lists and "what's included" lists on Services, and the same statements inside the hidden business data.
+3. Existing pages read these statements from the file and keep showing them while pending. A console warning in the preview only lists pending claims.
+4. A test fails when a page contains health or insurance wording that does not come from the file.
+5. `docs/claims-for-dr-scrimo.md`: a plain checklist of every claim with Approve / Change / Remove boxes. New wording drafted for new pages is listed in a separate "proposed" section.
 
-- Home waits on the reviews lookup for every visit: first response 0.96–1.38s, against 0.06–0.39s on other pages. Pages are served with `no-cache`.
-- One style file (about 112 KB before compression) blocks first paint. Seven font files; two are preloaded, five are found late.
-- The timeline chunk is 130 KB because it carries the animation library, used only for fade-ins. The main script is 670 KB before compression. The 151 KB "unused" figure was not re-measured.
-- Credential tiles use an invalid list structure. Logo link labels do not match their visible text. "Learn More" links fail on visible text even though a hidden label exists. The 404 page has a correct 404 status but shows the home title and has no noindex.
-- Blog entries link back to the blog. Services are three anchors on one page. The sitemap is a hand-written file with five addresses.
+## 2. Accessibility and SEO fixes
 
-## Step 1 — Performance
+1. Credential tiles: each tile is a `<div>` holding exactly one `<dt>` and one `<dd>`, emblem inside the `<dd>`, same look. The About and footer lists already follow this shape in the code; I re-check them in the browser and fix if the check disagrees.
+2. Logo links in header and footer: remove the label so the name comes from the visible lettering.
+3. Service cards: "Learn More" becomes "Family care", "Sports care", "Veteran care" with the arrow; the hidden label is removed.
+4. Sticky phone bar: its three buttons are already 48, 48 and 44px with an 8px gap in the code. I confirm that in the browser, make sure nothing fixed overlaps it, and make the page's bottom space match the bar so the last content scrolls clear, with the space removed when the bar is dismissed.
+5. 404 page: title "Page not found | Semper Chiropractic", noindex, one H1 "Page not found", links to Home, Services and Book. Status stays 404.
+6. Sitemap: `/sitemap.xml` generated from the route list and content files, replacing the static file; `robots.txt` keeps pointing to it. Each page carries an "updated" date in its content, set when its wording really changes. Starting values come from each page's last content change in the project history, never from build time.
+7. Clinic hidden data: add `medicalSpecialty: "Chiropractic"`, `isAcceptingNewPatients: true`, a `ReserveAction` targeting the Jane booking address; `hasMap` is already present and stays, as does `openingHoursSpecification`. No AggregateRating or Review markup.
 
-1. Build Home, About, Services, Contact, Blog and the new pages to static HTML at publish time, so no visitor waits on the server or the reviews lookup.
-2. Home carries the reviews and rating as of the last publish, so they stay visible to search engines, then refreshes them quietly in the browser so new reviews appear without a republish.
-3. First check of this step: confirm the publish build can read the reviews. If it cannot, Home stays server-rendered and gets a cache header instead, and I report that.
-4. Replace the animation library with a small scroll fade that looks the same and respects reduced motion, then remove the library.
-5. Inspect what is in the 670 KB main script and the 147 KB home HTML, and remove what the visitor's browser does not need. Load the mobile menu code only when the menu is first opened.
-6. Shrink the style file by removing unused interface components so their styles are no longer generated.
-7. Preload the three fonts used on the first screen (body, headline, logo lettering); the other four keep loading on demand with the existing matched fallbacks.
+## 3. Performance (no visual change)
 
-## Step 2 — Accessibility
+1. Reviews read: keep the last result for 10 minutes per server instance and cap the lookup at 250ms, falling back to the last result or to none on first load.
+2. Send `Cache-Control: public, max-age=0, s-maxage=600, stale-while-revalidate=86400` on public pages only. Measure server response with 5 requests before and after and report both.
+3. If the edge does not honour it, build the public pages to static HTML at publish time. Home then carries reviews as of the last publish and refreshes them in the browser.
+4. Styles: remove unused interface components to shrink the file, then inline it whole if it is under 20 KB compressed (about 18 KB today); otherwise inline the first-screen styles and load the rest without blocking. Keep whichever measures faster.
+5. Fonts: all seven files stay. Preload only the H1 font; every face keeps `swap` with matched fallback metrics; confirm each file is Latin-only and subset any that is not.
+6. Scripts: load the timeline, map, gallery and other below-the-fold sections on demand with fixed-size placeholders, while keeping their text in the page HTML for search engines. Replace the animation library with a small scroll fade. Remove unused component imports. Report first-load script size before and after.
+7. Hero photo: keep high priority and no lazy loading; set `sizes` to the real rendered width; add a 640w AVIF if phones would otherwise pick too large a file.
 
-1. Credential tiles: valid structure with the same look, emblems and wording.
-2. Header and footer logo links: the accessible name starts with the visible lettering, including "Health is Wealth" in the footer.
-3. "Learn More" links: the service name becomes part of the link text, visually hidden, so the cards look unchanged.
-4. Automated accessibility checks on every page, light and dark, phone and desktop; fix anything found.
+## 4. New pages (one shared template)
 
-## Step 3 — SEO fixes
+A page goes live (indexable, in the sitemap and menus) only when the claims it needs are approved. Until then it is built and visible in the preview with pending sections marked, and kept out of search and menus on the live site.
 
-1. 404 page: its own title and a noindex instruction, keeping the 404 status.
-2. Sitemap generated from the site's pages instead of a hand-written file. "Last updated" dates only where a real content date exists.
-3. Blog: remove the dead links, show a short note that articles are on the way, mark the page noindex and leave it out of the sitemap.
-4. Hidden business data: service entries point to the new service pages, breadcrumbs added on inner pages, FAQ data lives on one page only.
-5. Every page: unique title under 60 characters, description, canonical address and share tags.
+1. Service pages: `/services/family-chiropractic`, `/services/sports-chiropractic`, `/services/prenatal-chiropractic`, `/services/pediatric-chiropractic`, `/services/veteran-chiropractic`. H1 "service in Roswell, GA", who it helps, what a visit includes, relevant credential, 3–5 FAQs, Book and tap-to-call, two related conditions, breadcrumbs. `/services` stays as the hub and its `#family`, `#sports`, `#veteran` links keep working.
+2. Condition pages: `/conditions/back-pain`, `/neck-pain`, `/sciatica`, `/headaches`. Plain-words explanation, common causes, conservative description of care, required "when to see a medical doctor" red flags, first visit, CTA, 500–800 words. "Medically reviewed by Dr. Thomas Scrimo, DC, CCSP" with the date appears only once he has reviewed that page.
+3. Location pages: `/chiropractor-alpharetta-ga` and `/chiropractor-milton-ga`, each with its own route, landmarks, parking, services used, map and hours. No shared paragraphs.
+4. Blog: article template at `/blog/[slug]` with author, published and updated dates and Article data. The three entries have no real content, so they leave the list; `/blog` stays indexable with a short note and links to services.
+5. Navigation: Services dropdown and footer "Conditions" and "Areas we serve" list only pages that are live.
+6. Report table: URL, title, H1, words, schema types, claims used and their status.
 
-## Step 4 — Claims file
+## 5. Verification
 
-1. One file listing every condition and benefit statement on the site, each marked approved or awaiting sign-off.
-2. Services and the new pages read their lists from this file only, so wording cannot drift between pages.
-3. "Recurring ear infections in children" and "Bedwetting & childhood constipation" are marked awaiting Dr. Scrimo's sign-off. They stay live as they are today; removing them waits for your go-ahead.
-4. A test fails the build if a page shows a condition that is not in the file.
+1. Lighthouse mobile on `/`, `/about`, `/services`, `/blog`, `/contact`: Accessibility and SEO per page, fixing until each is 100.
+2. Lighthouse mobile three times on Home: median of each category and of FCP, LCP, TBT, CLS and server response.
+3. Browser checks at phone size in both themes; tests for the claims rule, the reviews fallback and page publication gating.
+4. Live scores change only after you publish; I report preview numbers and what to re-run live.
 
-## Step 5 — New pages
+## Conflicts and limits
 
-1. `/services/family-chiropractic`, `/services/sports-injury-performance`, `/services/veteran-active-lifestyle`: each built from the existing section wording (who it is for, conditions from the claims file, what is included), the first-visit steps, insurance, hours, map and booking buttons.
-2. `/new-patients`: the existing first-visit journey, exam details, insurance and the existing FAQ answers.
-3. `/services` stays as the overview and links to the three pages. Existing `#family`, `#sports`, `#veteran` links keep working.
-4. Homepage service cards, header, footer and sitemap link to the new pages.
-5. Same design system as the rest of the site; no new photos or invented facts.
-
-## Step 6 — Verification
-
-1. Production build, then Lighthouse mobile three times per page on that build; report the median and the spread.
-2. Phone-size browser checks on every page in both themes: tap sizes, text sizes, sideways scroll, layout shift, largest image timing, link names, titles, hidden business data validity.
-3. Tests for the claims rule and the reviews refresh.
-4. Scores on the live site only change after you publish. I report local numbers and what remains for a live re-run.
-
-## What hosting limits
-
-- Page caching headers: the app can send them, but I cannot confirm the hosting edge will cache pages on them; today every page is revalidated. Static pages built at publish are the dependable alternative and remove the server wait entirely.
-- Compression is already applied by hosting and must not be added in code.
-- The server has little memory and keeps nothing between visits, so caching reviews in server memory is not an option. That is why Home uses the publish-time snapshot plus a browser refresh.
-- Static pages mean a wording change appears after the next publish, which is already how the site works.
-- Performance can vary by a few points between Lighthouse runs because of network and device simulation; 95–100 on every run is the target, not a guarantee.
-
-## Optional ideas
-
-- Keep one phone number and one address in the site settings and derive the header, About, Contact and hidden business data from them.
-- Keep the New Patient Exam length in one place.
-- Condition pages and nearby-town pages once approved claims and genuinely local content exist.
+- Fonts: the performance brief asks to drop Satoshi weights; you answered "keep all seven" a minute earlier. I follow the answer. Dropping 900 later is a small change.
+- New pages while all claims are pending: your brief says to leave pending sections out. With every claim pending, the new pages would be nearly empty, so they stay hidden on the live site until Dr. Scrimo returns the checklist. Nothing about them is published without that.
+- Location pages need facts I cannot invent: parking, nearby landmarks, and which services patients from each town use. They wait for those from the practice.
+- "Re-publish when reviews sync": the daily sync cannot publish the site by itself. The browser refresh of reviews covers the gap.
+- Edge caching of pages: unconfirmed until measured; today pages are revalidated on every visit.
+- Reviews kept in server memory: instances are replaced often and start empty, so this helps some visits, not all. It is one small fixed value, so it is safe.
+- Compression is already applied by hosting and is not added in code.
+- FAQ data on service pages will match the visible text as asked; Google no longer shows FAQ rich results for most sites, so expect no visible change in search from it.
+- Lighthouse marks noindex pages below 100 for SEO, which is why `/blog` stays indexable. Hidden new pages will score below 100 for SEO until they go live.
+- Performance varies a few points between runs; 95–100 every run is the target, not a guarantee.
 
 ## Technical details
 
-- Prerender: `pages` list plus `prerender: { enabled: true, autoStaticPathsDiscovery: false }` in `vite.config.ts`, keeping `server: { entry: "server" }`; `@lovable.dev/vite-tanstack-config` is 2.28.0, above the 2.20.0 minimum. Guard QueryClient timers with `TSS_PRERENDERING` in `src/router.tsx` and confirm the build exits. `/api/public/hooks/sync-google-reviews` and unknown paths stay per-request.
-- Reviews: home loader moves to `ensureQueryData` with a shared `queryOptions`; component uses `useSuspenseQuery` with a refetch on mount. While editing `GoogleReviews.tsx`, use one written-review check for the section and the hero badge target, and replace the obsolete carousel spec in `tests/e2e/testimonials.spec.ts`.
-- `ScrollReveal.tsx`: IntersectionObserver plus CSS transition on opacity/transform; `bun remove framer-motion`.
-- Mobile menu: `React.lazy` for the Sheet content, loaded on first open intent.
-- CSS: delete unused files under `src/components/ui` and their Radix packages; check whether `tw-animate-css` is still needed.
-- Fonts: add the Cormorant 500 preload in `__root.tsx`; `font-display: swap` stays.
-- `CredentialTiles.tsx`: each `<dl>` group `<div>` contains only `<dt>` and `<dd>`, with the emblem inside the `<dd>`.
-- Logo links: drop `aria-label`, rely on visible text with a visually hidden "home" suffix. `PillarCard`: drop `aria-label`, add `<span class="sr-only"> about {title}</span>`.
-- 404: splat route `src/routes/$.tsx` with its own `head()` (title, `robots: noindex`) and a 404 response status, rendering the existing not-found design.
-- Sitemap: read the sitemap install recipe first, then router-derived generation with a required `staticData.sitemap` decision per route; `/blog` false. Remove `public/sitemap.xml`; `robots.txt` keeps its Sitemap line.
-- Services: shared service definitions (stable IDs, labels, slugs) in `src/lib/services.ts`, consumed by Home cards, `/services`, the three new routes and the `Service` structured data. Routes: `src/routes/services.index.tsx` plus `src/routes/services.$slug.tsx` with the three slugs listed in `pages`, or three flat route files if typing is simpler.
-- Claims: `src/lib/claims.ts` with `{ id, text, service, status: "approved" | "pending" }`; vitest asserts rendered condition lists are a subset.
-- Structured data: `BreadcrumbList` on inner pages; `FAQPage` moves from Home to `/new-patients` if the FAQ moves, otherwise stays on Home only.
-- Lighthouse: run from the sandbox against the production build served locally, mobile preset, three runs per URL.
-- `AGENTS.md`: record the prerender rule, the claims-file rule and the shared service definitions.
+- `claims.ts`: `{ id, text, usedIn: string[], status: "approved" | "pending", approvedBy: string | null, approvedOn: string | null }`; helper `claim(id)`; `SITE.insurance` and `SITE.credentials` derive from it. Warning behind `import.meta.env.DEV`. Vitest scans route and content sources for a health/insurance term list and fails on literals outside the file.
+- Page gating: a content entry per page lists required claim ids; `isLive` when all are approved. Not live: `robots: noindex`, `staticData.sitemap: false`, absent from nav; pending sections render only in DEV with a marker.
+- Content: `src/content/services.ts`, `conditions.ts`, `locations.ts`, `posts.ts` with `updated` dates; routes `services.index.tsx`, `services.$slug.tsx`, `conditions.$slug.tsx`, `blog.index.tsx`, `blog.$slug.tsx`, two flat location routes; unknown slugs throw `notFound()`. Each route has its own `head()` with title, description, canonical, og tags; schema `MedicalTherapy`/`MedicalCondition`/`Article`/`BreadcrumbList` where accurate.
+- 404: splat route `src/routes/$.tsx` with its own `head()` and 404 status.
+- Sitemap: follow the sitemap install recipe; `lastmod` from content `updated` only.
+- Reviews: module-scope `{ value, expires }` in `reviews.functions.ts`, `AbortSignal.timeout(250)`.
+- Cache header: route `headers()` on public routes; never on `/api`.
+- Prerender fallback: `pages` + `prerender: { enabled: true, autoStaticPathsDiscovery: false }`, `TSS_PRERENDERING` timer guard, reviews via `queryOptions` with refetch on mount.
+- CSS inline: `styles.css?inline` into a `<style>` in the root head if under 20 KB compressed.
+- Lazy sections: `React.lazy` + `Suspense` with fixed-height fallbacks; confirm review text is still in the server HTML.
+- `ScrollReveal`: IntersectionObserver + CSS transition; remove `framer-motion`.
+- Sticky bar: one shared CSS variable for bar height used by the root wrapper and footer, cleared on dismiss.
+- While editing `GoogleReviews.tsx`: one written-review check for the section and hero badge target; replace the obsolete carousel spec.
+- `AGENTS.md`: claims-file rule, page gating rule, content-file `updated` rule, caching/prerender decision.
