@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { LocationPageView, locationHead } from "@/components/marketing/LocationPageView";
 import { NotFoundPage } from "@/components/marketing/NotFoundPage";
+import { PUBLIC_PAGE_HEADERS } from "@/lib/content-head";
 import { getLocationPage, locationIsVisible } from "@/content/locations";
 
 const SLUG = "alpharetta";
@@ -14,6 +15,7 @@ export const Route = createFileRoute("/chiropractor-alpharetta-ga")({
     return { slug: page.slug };
   },
   head: ({ loaderData }) => locationHead(loaderData ? getLocationPage(SLUG) : undefined),
+  headers: ({ loaderData }) => (loaderData ? PUBLIC_PAGE_HEADERS : {}),
   notFoundComponent: NotFoundPage,
   errorComponent: NotFoundPage,
   component: LocationRoute,

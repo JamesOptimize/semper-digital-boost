@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
+import { PUBLIC_PAGE_HEADERS } from "@/lib/content-head";
 import { claim, claimList } from "@/content/claims";
 import { FamilyIcon, SportsIcon, VeteranIcon } from "@/components/marketing/PillarCard";
 import type { ReactNode } from "react";
@@ -43,6 +44,7 @@ const serviceLd = {
 
 export const Route = createFileRoute("/services/")({
   staticData: { sitemap: true },
+  headers: () => PUBLIC_PAGE_HEADERS,
   head: () => ({
     meta: [
       { title: "Chiropractic Services in Roswell, GA | Semper Chiropractic" },

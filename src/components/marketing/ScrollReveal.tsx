@@ -1,5 +1,4 @@
-import { motion, useReducedMotion, type Variants } from "framer-motion";
-import type { ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -7,38 +6,43 @@ interface ScrollRevealProps {
   delay?: number;
   y?: number;
   as?: "div" | "section" | "article" | "li";
-  once?: boolean;
 }
 
-export function ScrollReveal({
-  children,
-  className,
-  delay = 0,
-  y = 24,
-  as = "div",
-  once = true,
-}: ScrollRevealProps) {
-  const reduce = useReducedMotion();
+/**
+ * Fades content up as it scrolls into view. CSS transition plus IntersectionObserver;
+ * the .reveal rules in styles.css show everything at once for reduced motion and no-JS.
+ */
+export function ScrollReveal({ children, className, delay = 0, y = 24, as: Tag = "div" }: ScrollRevealProps) {
+  const ref = useRef<HTMLElement | null>(null);
+  const [shown, setShown] = useState(false);
 
-  const variants: Variants = {
-    hidden: { opacity: 0, y: reduce ? 0 : y },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: [0.2, 0.8, 0.2, 1], delay },
-    },
-  };
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === "undefined") {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { rootMargin: "0px 0px -10% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
-  const Comp = motion[as];
+  const style = { "--reveal-y": `${y}px`, "--reveal-delay": `${delay}s` } as CSSProperties;
   return (
-    <Comp
-      className={className}
-      initial="hidden"
-      whileInView="show"
-      viewport={{ once, margin: "0px 0px -10% 0px" }}
-      variants={variants}
+    <Tag
+      ref={ref as never}
+      className={`reveal${shown ? " is-revealed" : ""}${className ? ` ${className}` : ""}`}
+      style={style}
     >
       {children}
-    </Comp>
+    </Tag>
   );
 }

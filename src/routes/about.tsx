@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
+import { PUBLIC_PAGE_HEADERS } from "@/lib/content-head";
 import { claim } from "@/content/claims";
 import { Emphasis } from "@/components/marketing/Emphasis";
 import { DoctorInset, JourneyTimeline } from "@/components/marketing/AboutTimeline";
@@ -18,6 +19,7 @@ const credentials = [
 
 export const Route = createFileRoute("/about")({
   staticData: { sitemap: true },
+  headers: () => PUBLIC_PAGE_HEADERS,
   head: () => ({
     meta: [
       { title: "About Dr. Thomas Scrimo — Semper Chiropractic, Roswell" },

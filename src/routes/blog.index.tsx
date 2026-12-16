@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { SITE } from "@/lib/site";
+import { PUBLIC_PAGE_HEADERS } from "@/lib/content-head";
 import { POSTS } from "@/content/posts";
 import { claim } from "@/content/claims";
 
 export const Route = createFileRoute("/blog/")({
   staticData: { sitemap: true },
+  headers: () => PUBLIC_PAGE_HEADERS,
   head: () => ({
     meta: [
       { title: "Wellness Blog — Semper Chiropractic, Roswell GA" },

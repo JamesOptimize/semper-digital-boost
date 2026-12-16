@@ -68,6 +68,15 @@ export function pageHead({ title, description, path, indexable, ogType = "websit
   };
 }
 
+/**
+ * Lets the hosting edge keep a public page for 10 minutes and serve a stale copy while it
+ * refreshes. Only for pages that are the same for every visitor; never for /api routes.
+ * Off in the editor preview so edits always show at once.
+ */
+export const PUBLIC_PAGE_HEADERS: Record<string, string> = import.meta.env.DEV
+  ? {}
+  : { "Cache-Control": "public, max-age=0, s-maxage=600, stale-while-revalidate=86400" };
+
 export const NOT_FOUND_HEAD = {
   meta: [
     { title: `Page not found | ${SITE.name}` },

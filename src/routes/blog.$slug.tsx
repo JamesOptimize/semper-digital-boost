@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { BookingBanner, Breadcrumbs } from "@/components/marketing/ContentPageView";
 import { NotFoundPage } from "@/components/marketing/NotFoundPage";
+import { PUBLIC_PAGE_HEADERS } from "@/lib/content-head";
 import { getPost, type BlogPost } from "@/content/posts";
 import { SITE } from "@/lib/site";
 import { NOT_FOUND_HEAD, ORIGIN, breadcrumbLd, pageHead } from "@/lib/content-head";
@@ -44,6 +45,7 @@ export const Route = createFileRoute("/blog/$slug")({
     return { slug: post.slug };
   },
   head: ({ params, loaderData }) => postHead(loaderData ? getPost(params.slug) : undefined),
+  headers: ({ loaderData }) => (loaderData ? PUBLIC_PAGE_HEADERS : {}),
   notFoundComponent: NotFoundPage,
   errorComponent: NotFoundPage,
   component: PostRoute,

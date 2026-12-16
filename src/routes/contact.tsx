@@ -5,10 +5,12 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { toast } from "sonner";
 import { Toaster } from "@/components/ui/sonner";
 import { SITE } from "@/lib/site";
+import { PUBLIC_PAGE_HEADERS } from "@/lib/content-head";
 import { LazyMap } from "@/components/marketing/LazyMap";
 
 export const Route = createFileRoute("/contact")({
   staticData: { sitemap: true },
+  headers: () => PUBLIC_PAGE_HEADERS,
   head: () => ({
     meta: [
       { title: "Contact — Semper Chiropractic, Roswell GA" },

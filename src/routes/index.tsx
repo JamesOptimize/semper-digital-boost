@@ -39,7 +39,10 @@ import { LazyMap } from "@/components/marketing/LazyMap";
 import { DoctorInset, JourneyTimeline } from "@/components/marketing/AboutTimeline";
 import { PracticeGallery } from "@/components/marketing/PracticeGallery";
 import { GoogleReviews, GoogleRatingBadge } from "@/components/marketing/GoogleReviews";
-import { getGoogleReviews, EMPTY_REVIEWS, type ReviewsPayload } from "@/lib/reviews.functions";
+import { getGoogleReviews, refreshGoogleReviews, EMPTY_REVIEWS, type ReviewsPayload } from "@/lib/reviews.functions";
+import { useServerFn } from "@tanstack/react-start";
+import { useEffect, useState } from "react";
+import { PUBLIC_PAGE_HEADERS } from "@/lib/content-head";
 import { PillarCard, FamilyIcon, SportsIcon, VeteranIcon } from "@/components/marketing/PillarCard";
 
 
@@ -124,18 +127,37 @@ export const Route = createFileRoute("/")({
     try {
       return await getGoogleReviews();
     } catch {
-      return EMPTY_REVIEWS;
+      return { ...EMPTY_REVIEWS, fromFallback: true };
     }
   },
+  headers: () => PUBLIC_PAGE_HEADERS,
   errorComponent: () => null,
   component: Home,
 });
 
 function Home() {
-  const reviews = Route.useLoaderData();
+  const loaded = Route.useLoaderData();
+  const [reviews, setReviews] = useState(loaded);
+  const refresh = useServerFn(refreshGoogleReviews);
+  // The server never waits more than 250ms for reviews. When it had to fall back,
+  // fetch the real ones here so the rating and quotes still appear.
+  useEffect(() => {
+    if (!loaded.fromFallback) return;
+    let active = true;
+    refresh()
+      .then((fresh) => {
+        if (active) setReviews(fresh);
+      })
+      .catch(() => undefined);
+    return () => {
+      active = false;
+    };
+  }, [loaded.fromFallback, refresh]);
+  // One check decides both whether the reviews section exists and where the hero badge points.
+  const hasWrittenReviews = reviews.reviews.length > 0;
   return (
     <>
-      <Hero rating={reviews.rating} reviewCount={reviews.reviewCount} />
+      <Hero rating={reviews.rating} reviewCount={reviews.reviewCount} hasWrittenReviews={hasWrittenReviews} />
       <TrustBar rating={reviews.rating} reviewCount={reviews.reviewCount} />
       <Pillars />
       <Services />
@@ -150,7 +172,15 @@ function Home() {
 }
 
 /* ---------------- HERO ---------------- */
-function Hero({ rating, reviewCount }: { rating: number | null; reviewCount: number | null }) {
+function Hero({
+  rating,
+  reviewCount,
+  hasWrittenReviews,
+}: {
+  rating: number | null;
+  reviewCount: number | null;
+  hasWrittenReviews: boolean;
+}) {
   return (
     <section className="relative overflow-hidden bg-cream glow-hero">
       <div className="mx-auto grid max-w-7xl gap-12 px-4 pb-20 pt-14 sm:px-6 md:grid-cols-12 md:gap-10 md:pb-28 md:pt-24 lg:px-8">
@@ -183,8 +213,8 @@ function Hero({ rating, reviewCount }: { rating: number | null; reviewCount: num
             </a>
           </div>
 
-          <div className="mt-5">
-            <GoogleRatingBadge rating={rating} reviewCount={reviewCount} href="#reviews" />
+          <div className="mt-5 min-h-11">
+            <GoogleRatingBadge rating={rating} reviewCount={reviewCount} {...(hasWrittenReviews ? { href: "#reviews" } : {})} />
           </div>
 
           <p className="mt-8 text-xs font-medium uppercase tracking-[0.25em] text-foreground/60">

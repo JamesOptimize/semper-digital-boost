@@ -1,7 +1,6 @@
 import { createStart, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
-import { attachSupabaseAuth } from "@/integrations/supabase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -19,6 +18,9 @@ const errorMiddleware = createMiddleware().server(async ({ next }) => {
 });
 
 export const startInstance = createStart(() => ({
-  functionMiddleware: [attachSupabaseAuth],
+  // The generated sign-in attacher (attachSupabaseAuth) is intentionally left out: this site has
+  // no sign-in, and registering it ships the whole backend client to every visitor's browser.
+  // Add it back here before building any sign-in or account feature.
+  functionMiddleware: [],
   requestMiddleware: [errorMiddleware],
 }));
